@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday</title>
+<meta name="description" content="A small birthday page — countdown, cake, memories and a letter." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="balloons" aria-hidden="true">
+    <span class="balloon b1"></span>
+    <span class="balloon b2"></span>
+    <span class="balloon b3"></span>
+    <span class="balloon b4"></span>
+    <span class="balloon b5"></span>
+  </div>
+
+  <div class="hero-inner">
+    <p class="eyebrow">A little something for you</p>
+    <h1 class="hero-title">
+      <span class="hero-happy">Happy</span>
+      <span class="hero-script">Birthday</span>
+    </h1>
+    <p class="hero-name" id="hero-name" hidden></p>
+    <p class="hero-sub" id="hero-sub"></p>
+    <div class="hero-actions">
+      <a class="btn" href="#cake">Make a wish</a>
+      <a class="btn btn-ghost" href="#memories">Our memories</a>
+    </div>
+  </div>
+
+  <a class="scroll-hint" href="#countdown" aria-label="Scroll down">
+    <span></span>
+  </a>
+</header>
+
+<main>
+  <section class="section" id="countdown" aria-labelledby="countdown-title">
+    <div class="section-inner">
+      <p class="kicker">The next one</p>
+      <h2 id="countdown-title">Counting down to your day</h2>
+      <p class="section-note" id="countdown-note">Every good thing needs a little anticipation.</p>
+
+      <div class="countdown" id="countdown-grid">
+        <div class="count-cell"><span class="count-num" data-unit="days">--</span><span class="count-label">days</span></div>
+        <div class="count-cell"><span class="count-num" data-unit="hours">--</span><span class="count-label">hours</span></div>
+        <div class="count-cell"><span class="count-num" data-unit="minutes">--</span><span class="count-label">minutes</span></div>
+        <div class="count-cell"><span class="count-num" data-unit="seconds">--</span><span class="count-label">seconds</span></div>
+      </div>
+
+      <p class="celebrate" id="celebrate" hidden>It&rsquo;s today. Happy birthday! 🎉</p>
+    </div>
+  </section>
+
+  <section class="section cake-section" id="cake" aria-labelledby="cake-title">
+    <div class="section-inner">
+      <p class="kicker">Before the wishes</p>
+      <h2 id="cake-title">Make a wish</h2>
+      <p class="section-note">Go on, blow them out. One click each.</p>
+
+      <div class="cake-wrap">
+        <div class="cake">
+          <div class="candles" id="candles"></div>
+          <div class="tier tier-top">
+            <div class="drips"></div>
+          </div>
+          <div class="tier tier-bottom">
+            <div class="drips"></div>
+          </div>
+          <div class="plate"></div>
+        </div>
+      </div>
+
+      <p class="cake-status" id="cake-status" role="status">Tap a flame to blow out a candle.</p>
+      <div class="cake-actions">
+        <button class="btn" id="relight" hidden type="button">Relight the candles</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="memories" aria-labelledby="memories-title">
+    <div class="section-inner">
+      <p class="kicker">A few of my favourites</p>
+      <h2 id="memories-title">Small moments, kept</h2>
+      <p class="section-note" id="memories-note"></p>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="section wishes-section" id="wishes" aria-labelledby="wishes-title">
+    <div class="section-inner">
+      <p class="kicker">From us, to you</p>
+      <h2 id="wishes-title">Birthday wishes</h2>
+      <p class="section-note">Short notes, meant sincerely.</p>
+      <div class="wishes" id="wishes-list"></div>
+    </div>
+  </section>
+
+  <section class="section letter-section" id="letter" aria-labelledby="letter-title">
+    <div class="section-inner">
+      <article class="letter">
+        <h2 id="letter-title" class="letter-greeting"></h2>
+        <div class="letter-body" id="letter-body"></div>
+        <p class="letter-signature" id="letter-signature"></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Made with a lot of care <span aria-hidden="true">♡</span> <span id="year"></span></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
