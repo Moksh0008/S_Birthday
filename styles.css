@@ -2550,7 +2550,11 @@ section[id] { scroll-margin-top: 0.5rem; }
 .note { padding: 1.15rem 1.1rem; }
 .note__peek { font-size: 1.12rem; }
 
-.love { gap: 0.9rem; padding: 1.15rem 0; }
+.love {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 1.15rem 0;
+}
 .love__num { font-size: 1.35rem; }
 .love__title { font-size: 1.2rem; }
 .love:hover { padding-left: 0; background: none; }
@@ -2684,3 +2688,43 @@ section[id] { scroll-margin-top: 0.5rem; }
   }
   .nav-fab { right: calc(50% - 215px + 0.9rem); }
 }
+
+/* ---------- 20. SHORTER PAGE ----------
+   Fewer words, fewer screens: the section rhythm is tighter so
+   every moment arrives sooner. */
+.section-head { margin-bottom: clamp(1.2rem, 3vw, 1.7rem); }
+
+.hero { padding: clamp(4.6rem, 10vw, 6rem) 0 clamp(1.8rem, 4vw, 2.4rem); }
+
+.years,
+.roasts,
+.loves,
+.gallery,
+.letter-section,
+.cake-section {
+  padding-top: clamp(2.4rem, 6vw, 3rem);
+  padding-bottom: clamp(2.4rem, 6vw, 3rem);
+}
+
+.chapter__body { padding-bottom: 1.1rem; }
+.footer { padding: 2rem 0; }
+
+/* the birthday hero fits one phone screen, CTA clear of the floating controls */
+.polaroid--hero { max-width: min(19rem, 72vw); }
+.hero__actions { padding-bottom: 3rem; }
+
+/* roasts read as cards without extra labels */
+.roast { gap: 0.35rem; padding-right: 2.6rem; }
+.roast__title { font-size: 1.15rem; }
+.roast__line { font-size: 0.92rem; }
+.roast::after {
+  content: "+";
+  position: absolute;
+  top: 0.95rem;
+  right: 1.1rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--rose);
+  opacity: 0.6;
+}
+.roast.is-open::after { content: "–"; opacity: 1; }

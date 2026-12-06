@@ -7,53 +7,37 @@
    ========================================================= */
 window.OPENING_CONTENT = {
 
-  /* 1. Loading — keep it short, it is only a breath */
+  /* 1. Loading — only a breath */
   loading: {
     eyebrow: "Saswatha & Shyam",
-    message: "Preparing something special for someone very special...",
-    hint: "loading five years of us ✨",
-    duration: 2600
+    message: "Preparing something special...",
+    hint: "five years of us ✨",
+    duration: 2200
   },
 
   /* 2. Welcome */
   welcome: {
     eyebrow: "Saswatha → Shyam 🎂",
     title: "HEY SHYAM! 👀",
-    sub: "So... you finally decided to open this? 👀",
-    body: "Warning: excessive love, questionable jokes and one girl completely obsessed with you. 🫶🏻",
+    sub: "You finally opened it.",
+    body: "Warning: excessive love ahead. 🫶🏻",
     cta: "Okay, I'm curious ❤️"
   },
 
-  /* 3. The warning screen */
-  warning: {
-    title: "⚠️ IMPORTANT NOTICE",
-    intro: "Legally binding. Probably. 📜",
-    items: [
-      "Highly emotional zone ahead. 🫠",
-      "Sudden smiling may occur. 😊",
-      "Blushing is normal. 🥰",
-      "Embarrassing memories ahead. 😂",
-      "You must appreciate Saswatha after this. 🫶🏻",
-      "No refunds. No escape. You're stuck with her. 😂"
-    ],
-    cta: "I ACCEPT MY FATE 😂"
-  },
-
-  /* 4. The sealed envelope */
+  /* 3. The sealed envelope */
   envelope: {
-    title: "One little world. Two people. Five beautiful years.",
-    credit: "Made with love, madness and far too much effort. 🫶🏻",
-    hint: "Tap the seal. I sealed it myself. 💌",
+    title: "Five years. One little world.",
+    credit: "Made with love. 🫶🏻",
+    hint: "Tap the seal. 💌",
     letter: [
       "Hi Nana... ❤️",
-      "I could've just said happy birthday. But five years deserve more. 🥹",
-      "So I made you a tiny world. Every click is yours. 🎂",
+      "Five years deserved more than a text. 🥹",
       "Come on, birthday boy. 🫶🏻"
     ],
-    cta: "ENTER OUR LITTLE WORLD →"
+    cta: "ENTER OUR WORLD →"
   },
 
-  /* 5. Music — a play button, never autoplay.
+  /* 4. Music — a play button, never autoplay.
         Drop a song at assets/music/our-song.mp3 (or change the path)
         and it plays on the button. Until then a soft generated
         ambience plays instead, so the control always works. */

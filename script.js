@@ -138,7 +138,7 @@
   }
 
   var welcomeCta = $('#welcomeCta');
-  if (welcomeCta) welcomeCta.addEventListener('click', function () { showStage('warning'); });
+  if (welcomeCta) welcomeCta.addEventListener('click', function () { showStage('envelope'); });
 
   var warningCta = $('#warningCta');
   if (warningCta) warningCta.addEventListener('click', function () { showStage('envelope'); });
@@ -164,6 +164,7 @@
     body.classList.remove('is-locked');
     body.classList.add('is-entered');
     entrance.classList.add('is-leaving');
+    if (entrance.contains(document.activeElement)) document.activeElement.blur();
     entrance.setAttribute('aria-hidden', 'true');
     window.setTimeout(function () {
       entrance.hidden = true;
@@ -764,7 +765,7 @@
     openLetter.addEventListener('click', function () {
       var isOpen = openLetter.getAttribute('aria-expanded') === 'true';
       openLetter.setAttribute('aria-expanded', String(!isOpen));
-      openLetter.textContent = isOpen ? 'Open the letter' : 'Fold it back up';
+      openLetter.textContent = isOpen ? 'Open it' : 'Fold it up';
 
       if (isOpen) {
         letterBody.classList.remove('is-open');
