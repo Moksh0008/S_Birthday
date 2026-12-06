@@ -3,118 +3,608 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Happy Birthday</title>
-<meta name="description" content="A small birthday page — countdown, cake, memories and a letter." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
+<meta name="theme-color" content="#31091a" />
+<title>A Little World Called Us — for Shyam</title>
+<meta name="description" content="A birthday and five-year anniversary surprise for Shyam, from Saswatha." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-<canvas id="confetti" aria-hidden="true"></canvas>
+<body class="is-locked">
 
-<header class="hero">
-  <div class="balloons" aria-hidden="true">
-    <span class="balloon b1"></span>
-    <span class="balloon b2"></span>
-    <span class="balloon b3"></span>
-    <span class="balloon b4"></span>
-    <span class="balloon b5"></span>
+<a class="skip-link" href="#birthday">Skip to the good part</a>
+
+<!-- ===================== ENTRANCE ===================== -->
+<div class="entrance" id="entrance" role="dialog" aria-modal="true" aria-labelledby="entranceTitle">
+  <canvas class="entrance__sky" id="entranceSky" aria-hidden="true"></canvas>
+  <div class="entrance__glow" aria-hidden="true"></div>
+  <div class="entrance__inner">
+    <p class="entrance__eyebrow">Saswatha &nbsp;·&nbsp; for &nbsp;·&nbsp; Shyam</p>
+    <h1 class="entrance__title" id="entranceTitle">A Little World<br /><em>Called Us</em></h1>
+    <p class="entrance__sub">
+      Five years, one birthday, and an unreasonable amount of me talking.
+      I made you somewhere to keep all of it.
+    </p>
+    <button class="btn btn--gold entrance__btn" id="enterBtn" type="button">
+      <span class="btn__label">Open the door, Nana</span>
+    </button>
+    <p class="entrance__hint">Best with the sound off and the feelings on.</p>
   </div>
+</div>
 
-  <div class="hero-inner">
-    <p class="eyebrow">A little something for you</p>
-    <h1 class="hero-title">
-      <span class="hero-happy">Happy</span>
-      <span class="hero-script">Birthday</span>
-    </h1>
-    <p class="hero-name" id="hero-name" hidden></p>
-    <p class="hero-sub" id="hero-sub"></p>
-    <div class="hero-actions">
-      <a class="btn" href="#cake">Make a wish</a>
-      <a class="btn btn-ghost" href="#memories">Our memories</a>
-    </div>
-  </div>
+<noscript><style>.entrance{display:none}body.is-locked{overflow:auto}</style></noscript>
 
-  <a class="scroll-hint" href="#countdown" aria-label="Scroll down">
-    <span></span>
-  </a>
+<!-- ===================== NAV ===================== -->
+<div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top"><span>Saswatha</span> <em>&amp;</em> <span>Shyam</span></a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#birthday">Birthday</a>
+    <a href="#years">Our years</a>
+    <a href="#roasts">Roasts</a>
+    <a href="#loves">Love list</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#notes">Notes</a>
+    <a href="#letter">Letter</a>
+  </nav>
 </header>
 
-<main>
-  <section class="section" id="countdown" aria-labelledby="countdown-title">
-    <div class="section-inner">
-      <p class="kicker">The next one</p>
-      <h2 id="countdown-title">Counting down to your day</h2>
-      <p class="section-note" id="countdown-note">Every good thing needs a little anticipation.</p>
+<main id="top" tabindex="-1">
 
-      <div class="countdown" id="countdown-grid">
-        <div class="count-cell"><span class="count-num" data-unit="days">--</span><span class="count-label">days</span></div>
-        <div class="count-cell"><span class="count-num" data-unit="hours">--</span><span class="count-label">hours</span></div>
-        <div class="count-cell"><span class="count-num" data-unit="minutes">--</span><span class="count-label">minutes</span></div>
-        <div class="count-cell"><span class="count-num" data-unit="seconds">--</span><span class="count-label">seconds</span></div>
-      </div>
-
-      <p class="celebrate" id="celebrate" hidden>It&rsquo;s today. Happy birthday! 🎉</p>
+  <!-- ===================== 1. BIRTHDAY ===================== -->
+  <section class="hero" id="birthday">
+    <div class="hero__decor" aria-hidden="true">
+      <span class="float float--1">✦</span>
+      <span class="float float--2">✧</span>
+      <span class="float float--3">✦</span>
+      <span class="halo halo--1"></span>
+      <span class="halo halo--2"></span>
     </div>
-  </section>
 
-  <section class="section cake-section" id="cake" aria-labelledby="cake-title">
-    <div class="section-inner">
-      <p class="kicker">Before the wishes</p>
-      <h2 id="cake-title">Make a wish</h2>
-      <p class="section-note">Go on, blow them out. One click each.</p>
-
-      <div class="cake-wrap">
-        <div class="cake">
-          <div class="candles" id="candles"></div>
-          <div class="tier tier-top">
-            <div class="drips"></div>
-          </div>
-          <div class="tier tier-bottom">
-            <div class="drips"></div>
-          </div>
-          <div class="plate"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">It is his birthday</p>
+        <h2 class="hero__title">Happy<br /><em>birthday,</em><br />Shyam.</h2>
+        <p class="hero__lede">
+          Five years ago I got myself a boyfriend. Turns out I also got a stand-up comedian
+          with terrible timing, a human heater, my loudest cheerleader, and the only person
+          on earth who can annoy me and calm me down in the same breath.
+        </p>
+        <p class="hero__lede hero__lede--soft">
+          So this is yours, Nana. Every corner of it. Take your time.
+        </p>
+        <div class="hero__pills">
+          <span class="pill">5 years together</span>
+          <span class="pill">1 birthday boy</span>
+          <span class="pill">0 chill, ever</span>
+        </div>
+        <div class="hero__actions">
+          <button class="btn btn--rose" type="button" data-scroll="#cake">Make a wish</button>
+          <a class="btn btn--ghost" href="#years">Our five years</a>
         </div>
       </div>
 
-      <p class="cake-status" id="cake-status" role="status">Tap a flame to blow out a candle.</p>
-      <div class="cake-actions">
-        <button class="btn" id="relight" hidden type="button">Relight the candles</button>
+      <div class="hero__photo">
+        <!-- [IMAGE PLACEHOLDER: pic1] Description: Shyam on his birthday, or the two of you
+             mid-laugh. Mood: Warm and celebratory. Aspect ratio: 4:5.
+             File: assets/photos/pic1.jpg -->
+        <figure class="polaroid polaroid--hero" data-photo="pic1" data-mood="Warm" data-ratio="4:5"
+                data-desc="Shyam on his birthday — or the two of you mid-laugh, whichever you love more."
+                data-alt="Shyam celebrating his birthday">
+          <span class="polaroid__photo" data-photo-slot></span>
+          <span class="polaroid__caption">the birthday boy, obviously</span>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="section" id="memories" aria-labelledby="memories-title">
-    <div class="section-inner">
-      <p class="kicker">A few of my favourites</p>
-      <h2 id="memories-title">Small moments, kept</h2>
-      <p class="section-note" id="memories-note"></p>
-      <div class="gallery" id="gallery"></div>
+  <section class="cake-section" aria-labelledby="cakeTitle">
+    <div class="wrap">
+      <div class="cake-card" id="cake">
+        <p class="eyebrow eyebrow--rose">The cake</p>
+        <h3 class="h2" id="cakeTitle">Make a wish, Nana</h3>
+        <p class="muted">Tap every flame. Take your time. You are historically terrible at doing things quickly.</p>
+
+        <div class="cake">
+          <div class="cake__candles" id="candles"></div>
+          <div class="cake__tier cake__tier--top"></div>
+          <div class="cake__tier cake__tier--bottom"></div>
+          <div class="cake__plate"></div>
+        </div>
+
+        <p class="cake__wish" id="wishMessage" role="status" aria-live="polite"></p>
+        <button class="btn btn--ghost btn--small" id="relight" type="button" hidden>Light them again</button>
+      </div>
     </div>
   </section>
 
-  <section class="section wishes-section" id="wishes" aria-labelledby="wishes-title">
-    <div class="section-inner">
-      <p class="kicker">From us, to you</p>
-      <h2 id="wishes-title">Birthday wishes</h2>
-      <p class="section-note">Short notes, meant sincerely.</p>
-      <div class="wishes" id="wishes-list"></div>
+  <!-- ===================== 2. FIVE YEARS ===================== -->
+  <section class="years is-dark" id="years">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Five years, five chapters</p>
+        <h2 class="section-title">The story so far</h2>
+        <p class="section-lede">
+          Every year of us had its own personality. Year one was shy. Year three was loud.
+          Year five is the one where I stopped pretending I could live without you.
+        </p>
+      </header>
+
+      <ol class="timeline">
+        <li class="chapter reveal">
+          <div class="chapter__marker" aria-hidden="true"><span>01</span></div>
+          <div class="chapter__body">
+            <div class="chapter__text">
+              <p class="chapter__year">Year one</p>
+              <h3 class="chapter__title">The beginning</h3>
+              <p>
+                Somewhere between the first hello and the first three-hour call, my phone
+                stopped being a phone and became a Shyam delivery system. I remember thinking,
+                this boy talks too much. Reader, I kept the conversation.
+              </p>
+              <p class="edit-note">
+                <span class="edit-note__tag">Your memory</span>
+                Replace this with how it actually started — the day, the place, the ridiculous
+                detail only the two of you remember.
+              </p>
+            </div>
+            <!-- [IMAGE PLACEHOLDER: pic2] Description: Your earliest photo together.
+                 Mood: Nostalgic. Aspect ratio: 4:5. -->
+            <figure class="photo" data-photo="pic2" data-mood="Nostalgic" data-ratio="4:5"
+                    data-desc="Our first photograph together — the one where we both look nervous."
+                    data-alt="Saswatha and Shyam in their first photo together"></figure>
+          </div>
+        </li>
+
+        <li class="chapter reveal">
+          <div class="chapter__marker" aria-hidden="true"><span>02</span></div>
+          <div class="chapter__body">
+            <div class="chapter__text">
+              <p class="chapter__year">Year two</p>
+              <h3 class="chapter__title">The comfortable part</h3>
+              <p>
+                We stopped being impressive and started being real. Bad hair, worse jokes,
+                eating like nobody was watching. That was the year you became the person
+                I did nothing with — and nothing has ever been better.
+              </p>
+              <p class="edit-note">
+                <span class="edit-note__tag">Your memory</span>
+                Add the small thing from this year: the place you kept going back to,
+                the inside joke, the night that turned into morning.
+              </p>
+            </div>
+            <!-- [IMAGE PLACEHOLDER: pic3] Description: An ordinary day together — café, street,
+                 waiting somewhere. Mood: Cozy. Aspect ratio: 3:2. -->
+            <figure class="photo" data-photo="pic3" data-mood="Cozy" data-ratio="3:2"
+                    data-desc="An ordinary day together — a café, a street, waiting for something."
+                    data-alt="Saswatha and Shyam on an ordinary day"></figure>
+          </div>
+        </li>
+
+        <li class="chapter reveal">
+          <div class="chapter__marker" aria-hidden="true"><span>03</span></div>
+          <div class="chapter__body">
+            <div class="chapter__text">
+              <p class="chapter__year">Year three</p>
+              <h3 class="chapter__title">The teasing era</h3>
+              <p>
+                We discovered that annoying each other is our love language, and that you are
+                unfairly good at it. Three years in and I still cannot decide if you are my
+                favourite person or my biggest problem. Both. It is both.
+              </p>
+              <p class="edit-note">
+                <span class="edit-note__tag">Your memory</span>
+                Which fight was so stupid that you both ended up laughing? Put it here.
+                It is the funniest one, I promise.
+              </p>
+            </div>
+            <!-- [IMAGE PLACEHOLDER: pic4] Description: A playful, funny photo — you two making
+                 faces or mid-laugh. Mood: Funny. Aspect ratio: 4:5. -->
+            <figure class="photo" data-photo="pic4" data-mood="Funny" data-ratio="4:5"
+                    data-desc="The two of us making faces at each other, mid-laugh."
+                    data-alt="Saswatha and Shyam laughing and making faces"></figure>
+          </div>
+        </li>
+
+        <li class="chapter reveal">
+          <div class="chapter__marker" aria-hidden="true"><span>04</span></div>
+          <div class="chapter__body">
+            <div class="chapter__text">
+              <p class="chapter__year">Year four</p>
+              <h3 class="chapter__title">The heavy bits</h3>
+              <p>
+                Four years in, love stopped being only the easy days. It became showing up
+                on the ordinary ones. Being patient when it was hard. Choosing to stay
+                instead of making a point. You did that for me more than you know.
+              </p>
+              <p class="edit-note">
+                <span class="edit-note__tag">Your memory</span>
+                Add the hard thing you got through together — only as much as you want to share.
+              </p>
+            </div>
+            <!-- [IMAGE PLACEHOLDER: pic5] Description: A quiet, tender photo — holding hands,
+                 hugging, foreheads touching. Mood: Emotional. Aspect ratio: 3:4. -->
+            <figure class="photo" data-photo="pic5" data-mood="Emotional" data-ratio="3:4"
+                    data-desc="A quiet one — holding hands, or your forehead against his."
+                    data-alt="Saswatha and Shyam in a quiet, tender moment"></figure>
+          </div>
+        </li>
+
+        <li class="chapter reveal">
+          <div class="chapter__marker" aria-hidden="true"><span>05</span></div>
+          <div class="chapter__body">
+            <div class="chapter__text">
+              <p class="chapter__year">Year five</p>
+              <h3 class="chapter__title">Still us</h3>
+              <p>
+                Five years. Still arguing over where to eat. Still reaching for your hand
+                without looking. Still choosing this, on purpose, every single day.
+                I would do all five again and complain about exactly the same things.
+              </p>
+              <p class="edit-note">
+                <span class="edit-note__tag">Your memory</span>
+                Add the recent one — the photo or the day that made you think,
+                yes, this is still him.
+              </p>
+            </div>
+            <!-- [IMAGE PLACEHOLDER: pic6] Description: A recent photo of the two of you,
+                 looking settled and happy. Mood: Romantic. Aspect ratio: 4:5. -->
+            <figure class="photo" data-photo="pic6" data-mood="Romantic" data-ratio="4:5"
+                    data-desc="A recent photo of us — settled, happy, still here."
+                    data-alt="A recent photo of Saswatha and Shyam together"></figure>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="section letter-section" id="letter" aria-labelledby="letter-title">
-    <div class="section-inner">
-      <article class="letter">
-        <h2 id="letter-title" class="letter-greeting"></h2>
-        <div class="letter-body" id="letter-body"></div>
-        <p class="letter-signature" id="letter-signature"></p>
-      </article>
+  <!-- ===================== 3. ROASTS ===================== -->
+  <section class="roasts" id="roasts">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow eyebrow--rose">With love, mostly</p>
+        <h2 class="section-title">Things I roast you for</h2>
+        <p class="section-lede">
+          Nobody said five years of love had to be polite. Tap a card. I have receipts.
+        </p>
+      </header>
+
+      <div class="roast-grid">
+        <button class="roast reveal" type="button" aria-expanded="false">
+          <span class="roast__num">Roast 01</span>
+          <span class="roast__title">You think you are a comedian</span>
+          <span class="roast__hint">tap for the truth</span>
+          <span class="roast__line">
+            Your jokes land about forty percent of the time and you keep swinging anyway.
+            Genuinely, respect. But you laugh at your own punchline before you finish it,
+            and that is the actual joke.
+          </span>
+        </button>
+
+        <button class="roast reveal" type="button" aria-expanded="false">
+          <span class="roast__num">Roast 02</span>
+          <span class="roast__title">The "I am not sleepy" lie</span>
+          <span class="roast__hint">tap for the truth</span>
+          <span class="roast__line">
+            You are asleep mid-sentence. Mouth open. Phone on your face. Then you wake up
+            and say, "I was listening." Nana. You were snoring in a way I have recorded
+            for future use.
+          </span>
+        </button>
+
+        <button class="roast reveal" type="button" aria-expanded="false">
+          <span class="roast__num">Roast 03</span>
+          <span class="roast__title">You and my plate</span>
+          <span class="roast__hint">tap for the truth</span>
+          <span class="roast__line">
+            "I am not even hungry." Two minutes later my food is gone and you are
+            chewing peacefully. Bangaram remembers everything. I am keeping a list.
+          </span>
+        </button>
+
+        <button class="roast reveal" type="button" aria-expanded="false">
+          <span class="roast__num">Roast 04</span>
+          <span class="roast__title">One emotional song</span>
+          <span class="roast__hint">tap for the truth</span>
+          <span class="roast__line">
+            You have exactly one song for every situation. Happy? That song. Sad? That song.
+            Traffic? That song. I know the first four notes in my sleep. Please, I am begging,
+            add a second.
+          </span>
+        </button>
+
+        <button class="roast reveal" type="button" aria-expanded="false">
+          <span class="roast__num">Roast 05</span>
+          <span class="roast__title">Movie night, allegedly</span>
+          <span class="roast__hint">tap for the truth</span>
+          <span class="roast__line">
+            You pick the film, you choose the snacks, you fall asleep at minute twenty.
+            Then I finish it and I am the rude one for knowing the ending.
+          </span>
+        </button>
+
+        <button class="roast reveal" type="button" aria-expanded="false">
+          <span class="roast__num">Roast 06</span>
+          <span class="roast__title">That one shirt</span>
+          <span class="roast__hint">tap for the truth</span>
+          <span class="roast__line">
+            You own one shirt you truly love and it is mysteriously "in the wash"
+            every time we go somewhere nice. I have seen the wash. It is not there.
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. LOVE LIST ===================== -->
+  <section class="loves" id="loves">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow eyebrow--rose">The serious part</p>
+        <h2 class="section-title">Things I love about you</h2>
+        <p class="section-lede">
+          Written down so you can come back and read it on the days you decide you are
+          hard to love. You are not. You are the easiest thing I have ever done.
+        </p>
+      </header>
+
+      <ol class="love-list">
+        <li class="love reveal">
+          <span class="love__num" aria-hidden="true">01</span>
+          <div>
+            <h3 class="love__title">The way you say my name</h3>
+            <p class="love__text">Even when you are properly annoyed with me it comes out soft. I notice. I always notice.</p>
+          </div>
+        </li>
+        <li class="love reveal">
+          <span class="love__num" aria-hidden="true">02</span>
+          <div>
+            <h3 class="love__title">Your loud laugh</h3>
+            <p class="love__text">The one you try to hide in public and completely fail to hide in front of me. It is my favourite sound and I refuse to be normal about it.</p>
+          </div>
+        </li>
+        <li class="love reveal">
+          <span class="love__num" aria-hidden="true">03</span>
+          <div>
+            <h3 class="love__title">How safe you feel</h3>
+            <p class="love__text">I fall asleep mid-sentence next to you. On the phone, too. That is not me being tired, Nana. That is me being home.</p>
+          </div>
+        </li>
+        <li class="love reveal">
+          <span class="love__num" aria-hidden="true">04</span>
+          <div>
+            <h3 class="love__title">You cheer louder than anyone</h3>
+            <p class="love__text">For things that are not even impressive. You make my small wins feel like a wedding. I hope you know I do the same for you, badly, and loudly.</p>
+          </div>
+        </li>
+        <li class="love reveal">
+          <span class="love__num" aria-hidden="true">05</span>
+          <div>
+            <h3 class="love__title">You apologise properly</h3>
+            <p class="love__text">No drama, no scorekeeping. You come back, you say it, you mean it. Five years and you have never once made me beg for that.</p>
+          </div>
+        </li>
+        <li class="love reveal">
+          <span class="love__num" aria-hidden="true">06</span>
+          <div>
+            <h3 class="love__title">You remember the small things</h3>
+            <p class="love__text">The throwaway line from three weeks ago. The thing I said I liked once. You keep all of it somewhere and bring it back at exactly the right moment.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== 5. GALLERY ===================== -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow eyebrow--rose">The scrapbook</p>
+        <h2 class="section-title">Our wall of evidence</h2>
+        <p class="section-lede">
+          Six photos, six captions I wrote while smiling at my screen like an idiot.
+          Tap one to make it bigger.
+        </p>
+      </header>
+
+      <div class="gallery__grid">
+        <!-- [IMAGE PLACEHOLDER: pic7] Description: The ridiculous, happy photo.
+             Mood: Funny. Aspect ratio: 4:5. -->
+        <button class="polaroid reveal" type="button" data-photo="pic7" data-mood="Funny" data-ratio="4:5"
+                data-desc="The one where we look completely ridiculous and completely happy."
+                data-alt="Saswatha and Shyam being silly together">
+          <span class="polaroid__photo" data-photo-slot></span>
+          <span class="polaroid__caption">pic7 — ridiculous and happy</span>
+        </button>
+
+        <!-- [IMAGE PLACEHOLDER: pic8] Description: A dressed-up photo, both of you looking good.
+             Mood: Romantic. Aspect ratio: 3:4. -->
+        <button class="polaroid reveal" type="button" data-photo="pic8" data-mood="Romantic" data-ratio="3:4"
+                data-desc="The day we both made an effort and pretended it was normal."
+                data-alt="Saswatha and Shyam dressed up together">
+          <span class="polaroid__photo" data-photo-slot></span>
+          <span class="polaroid__caption">pic8 — we clean up alright</span>
+        </button>
+
+        <!-- [IMAGE PLACEHOLDER: pic9] Description: A candid photo — laughing, no posing.
+             Mood: Nostalgic. Aspect ratio: 1:1. -->
+        <button class="polaroid reveal" type="button" data-photo="pic9" data-mood="Nostalgic" data-ratio="1:1"
+                data-desc="A candid one — you laughing at something I said that was not even funny."
+                data-alt="A candid photo of Shyam laughing">
+          <span class="polaroid__photo" data-photo-slot></span>
+          <span class="polaroid__caption">pic9 — my favourite candid</span>
+        </button>
+
+        <!-- [IMAGE PLACEHOLDER: pic10] Description: A travel / outing photo.
+             Mood: Adventurous. Aspect ratio: 3:2. -->
+        <button class="polaroid reveal" type="button" data-photo="pic10" data-mood="Adventurous" data-ratio="3:2"
+                data-desc="Somewhere we went and probably got lost on the way to."
+                data-alt="Saswatha and Shyam on a day out">
+          <span class="polaroid__photo" data-photo-slot></span>
+          <span class="polaroid__caption">pic10 — lost, but together</span>
+        </button>
+
+        <!-- [IMAGE PLACEHOLDER: pic11] Description: A quiet, ordinary, domestic moment.
+             Mood: Cozy. Aspect ratio: 4:5. -->
+        <button class="polaroid reveal" type="button" data-photo="pic11" data-mood="Cozy" data-ratio="4:5"
+                data-desc="Nothing happening. Just us, on a normal day, which is the whole point."
+                data-alt="Saswatha and Shyam in an ordinary, quiet moment">
+          <span class="polaroid__photo" data-photo-slot></span>
+          <span class="polaroid__caption">pic11 — nothing, with you</span>
+        </button>
+
+        <!-- [IMAGE PLACEHOLDER: pic12] Description: A close-up — hands, or a hug.
+             Mood: Emotional. Aspect ratio: 3:4. -->
+        <button class="polaroid reveal" type="button" data-photo="pic12" data-mood="Emotional" data-ratio="3:4"
+                data-desc="Close enough that neither of us is hiding anything."
+                data-alt="A close photo of Saswatha and Shyam">
+          <span class="polaroid__photo" data-photo-slot></span>
+          <span class="polaroid__caption">pic12 — the one I keep</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. HIDDEN NOTES ===================== -->
+  <section class="notes is-dark" id="notes">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Sealed, for later</p>
+        <h2 class="section-title">Notes I left in your pockets</h2>
+        <p class="section-lede">
+          Five notes. Open them whenever you need one — bad day, long day, or the day you
+          decide to be dramatic. I will not ask which one it was.
+        </p>
+      </header>
+
+      <div class="notes__grid">
+        <button class="note reveal" type="button" aria-expanded="false">
+          <span class="note__seal" aria-hidden="true">♥</span>
+          <span class="note__num">No. 01</span>
+          <span class="note__peek">For a bad day</span>
+          <span class="note__body">Drink some water, then call me. In that order. Do not argue with me about the order.</span>
+        </button>
+
+        <button class="note reveal" type="button" aria-expanded="false">
+          <span class="note__seal" aria-hidden="true">♥</span>
+          <span class="note__num">No. 02</span>
+          <span class="note__peek">For when you are tired</span>
+          <span class="note__body">You are not a burden when you are exhausted. Put the day down, Nana. I will still be here in the morning, being annoying.</span>
+        </button>
+
+        <button class="note reveal" type="button" aria-expanded="false">
+          <span class="note__seal" aria-hidden="true">♥</span>
+          <span class="note__num">No. 03</span>
+          <span class="note__peek">For when you doubt yourself</span>
+          <span class="note__body">I noticed the thing you thought I did not notice. The effort, the worry, all of it. I noticed, and I am proud of you in a very loud way.</span>
+        </button>
+
+        <button class="note reveal" type="button" aria-expanded="false">
+          <span class="note__seal" aria-hidden="true">♥</span>
+          <span class="note__num">No. 04</span>
+          <span class="note__peek">For no reason at all</span>
+          <span class="note__body">If this life is a rerun, I am picking you in it again. Same seat, same arguments, same everything. No notes.</span>
+        </button>
+
+        <button class="note reveal" type="button" aria-expanded="false">
+          <span class="note__seal" aria-hidden="true">♥</span>
+          <span class="note__num">No. 05</span>
+          <span class="note__peek">For when you forget</span>
+          <span class="note__body">Read this when you forget how loved you are. Done? Good. Now come here and let me ruin your hair.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. LETTER ===================== -->
+  <section class="letter-section" id="letter">
+    <div class="wrap">
+      <div class="letter-card">
+        <div class="letter-card__seal">
+          <p class="eyebrow eyebrow--rose">One letter</p>
+          <h2 class="section-title">For you, from your Bangaram</h2>
+          <p class="muted">Sealed. Obviously I wrote something embarrassing.</p>
+          <button class="btn btn--rose" id="openLetter" type="button" aria-expanded="false" aria-controls="letterBody">
+            Open the letter
+          </button>
+        </div>
+
+        <article class="letter-body" id="letterBody" hidden>
+          <p class="letter-body__salutation">My Nana,</p>
+          <p>
+            Happy birthday. I have been trying to write this without sounding like a fool,
+            and I have accepted that I am going to fail, so here we go.
+          </p>
+          <p>
+            Five years ago I had no idea what I was signing up for. I thought I was getting
+            a boyfriend. Instead I got a comedian with terrible timing, a human heater who
+            steals the blanket anyway, my loudest supporter, and the only person alive who
+            can annoy me and calm me down in the same sentence.
+          </p>
+          <p>
+            Thank you for the ordinary things. For waiting when I am slow. For laughing at
+            your own jokes so I do not have to. For the way you say my name like it is your
+            favourite word, even when you are pretending to be angry. For choosing us on the
+            days it was not cute or easy.
+          </p>
+          <p>
+            You joke that you are hard to love. You are not. You are the easiest thing I have
+            ever done, and the best.
+          </p>
+          <p>
+            On your birthday I am not going to wish you something impressive. I wish you a
+            year where you feel as loved as you actually are. I wish you sleep. I wish you
+            fewer pointless fights with me, though I will not promise anything. I wish you
+            get the last piece of everything.
+          </p>
+          <p class="edit-note edit-note--letter">
+            <span class="edit-note__tag">Your line</span>
+            Add the one thing you always say to each other — the sentence only Shyam will
+            understand. Put it right here.
+          </p>
+          <p>
+            Happy birthday, Nana. Thank you for five years of being my favourite person,
+            and for every ordinary day you let me have with you.
+          </p>
+          <p class="letter-body__sign">All of me,<br /><span>Saswatha</span><br /><em>your Bangaram</em></p>
+        </article>
+      </div>
     </div>
   </section>
 </main>
 
+<!-- ===================== FOOTER ===================== -->
 <footer class="footer">
-  <p>Made with a lot of care <span aria-hidden="true">♡</span> <span id="year"></span></p>
+  <div class="wrap footer__inner">
+    <p class="footer__line">Made by Saswatha, for Shyam. Five years and counting.</p>
+    <button class="footer__heart" id="secretHeart" type="button" aria-label="A secret, if you want one">♥</button>
+    <p class="footer__secret" id="secretText" hidden>
+      You found it. Of course you did. Here is the secret: I would have fallen for you
+      in any version of this story, Nana. Now go and be smug about it.
+    </p>
+  </div>
 </footer>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+  <div class="lightbox__panel">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close photo">×</button>
+    <div class="lightbox__media" id="lightboxMedia"></div>
+    <div class="lightbox__meta">
+      <p class="lightbox__title" id="lightboxTitle">pic</p>
+      <p class="lightbox__desc" id="lightboxDesc"></p>
+      <p class="lightbox__hint" id="lightboxHint"></p>
+    </div>
+    <div class="lightbox__nav">
+      <button class="btn btn--ghost btn--small" id="lightboxPrev" type="button">Previous</button>
+      <button class="btn btn--ghost btn--small" id="lightboxNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
 <script src="script.js"></script>
 </body>

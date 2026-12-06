@@ -1,332 +1,499 @@
-/* ============================================================
-   EDIT THIS BLOCK TO PERSONALISE THE PAGE
-   ============================================================ */
-const config = {
-  // Her name. Leave "" to show just "Happy Birthday".
-  name: "",
+/* =========================================================
+   A LITTLE WORLD CALLED US — interactions
+   Vanilla JS only. No dependencies, no build step.
+   ---------------------------------------------------------
+   Photo placeholders: every element with [data-photo="picN"]
+   looks for assets/photos/picN.jpg (then .jpeg, .png, .webp).
+   If the file is there it appears; if not, a styled
+   placeholder stays. Nothing ever renders broken.
+   ========================================================= */
+(function () {
+  'use strict';
 
-  // Powers the countdown (and the age line). year is optional.
-  birthday: { month: 9, day: 21, year: 2003 },
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
-  // How many candles to draw on the cake.
-  candles: 5,
+  var body = document.body;
 
-  hero: "Another trip around the sun, and the whole world is better for it. This little corner of the internet is all yours today.",
+  /* ---------------------------------------------------------
+     1. Entrance
+     --------------------------------------------------------- */
+  var entrance = $('#entrance');
+  var enterBtn = $('#enterBtn');
 
-  memoriesNote: "Six of them, picked at random. There are hundreds more competing for the spot.",
-
-  // Replace `image` with a path like "photos/beach.jpg" to use a real photo.
-  memories: [
-    { title: "The first road trip", text: "Wrong turns, right company.", image: "" },
-    { title: "That 2 a.m. call", text: "You answered on the first ring.", image: "" },
-    { title: "Kitchen disaster", text: "The pasta was bad. The evening was not.", image: "" },
-    { title: "Beach, off-season", text: "Windy, freezing, perfect.", image: "" },
-    { title: "Last year's candles", text: "You blew them out twice, just to be sure.", image: "" },
-    { title: "An ordinary Tuesday", text: "Coffee, couch, a whole afternoon of nothing.", image: "" },
-  ],
-
-  wishes: [
-    { from: "Me", text: "You make ordinary days feel like celebrations. Here's to a year as warm as you are." },
-    { from: "All of us", text: "May this year be gentle with you, and loud with good news." },
-    { from: "Same time next year", text: "I'm already planning the cake. Start saving room." },
-  ],
-
-  letter: {
-    greeting: "Dear you,",
-    paragraphs: [
-      "Every year I think I'll run out of things to say, and every year I'm wrong. There is always more: the way you remember small details about people, the way you laugh a half second before the joke lands, the way a bad day gets shorter just because you're in it.",
-      "So here is the plain version, without the fancy words: I'm glad you were born. I'm glad I get to know you. And I'm glad today exists, mostly because it means you do.",
-      "Have a slow morning. Eat the cake first. Let people be kind to you without deflecting it for once. You've earned every bit of it.",
-    ],
-    signature: "— with love, always",
-  },
-};
-/* ============================================================ */
-
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* ---------- text ---------- */
-function setName() {
-  document.title = config.name ? `Happy Birthday, ${config.name}` : "Happy Birthday";
-  const nameEl = document.getElementById("hero-name");
-  nameEl.textContent = config.name ? `for ${config.name}` : "";
-  nameEl.hidden = !config.name;
-  document.getElementById("hero-sub").textContent = config.hero;
-  document.getElementById("memories-note").textContent = config.memoriesNote;
-
-  const greeting = document.querySelector(".letter-greeting");
-  greeting.textContent = config.name ? `Dear ${config.name},` : config.letter.greeting;
-
-  const body = document.getElementById("letter-body");
-  body.innerHTML = "";
-  config.letter.paragraphs.forEach((text) => {
-    const p = document.createElement("p");
-    p.textContent = text;
-    body.appendChild(p);
-  });
-  document.getElementById("letter-signature").textContent = config.letter.signature;
-  document.getElementById("year").textContent = new Date().getFullYear();
-}
-
-/* ---------- countdown ---------- */
-function nextBirthday() {
-  const now = new Date();
-  const { month, day } = config.birthday;
-  const target = new Date(now.getFullYear(), month - 1, day, 0, 0, 0, 0);
-  if (target < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
-    target.setFullYear(target.getFullYear() + 1);
+  function enterWorld() {
+    if (!entrance || entrance.classList.contains('is-leaving')) return;
+    body.classList.remove('is-locked');
+    body.classList.add('is-entered');
+    entrance.classList.add('is-leaving');
+    entrance.setAttribute('aria-hidden', 'true');
+    window.setTimeout(function () {
+      entrance.hidden = true;
+      var top = document.getElementById('top');
+      if (top) top.focus({ preventScroll: true });
+      burst(0.5, 0.62, 90);
+    }, reduced ? 150 : 900);
   }
-  return target;
-}
 
-function isBirthdayToday() {
-  const now = new Date();
-  return now.getMonth() === config.birthday.month - 1 && now.getDate() === config.birthday.day;
-}
+  if (enterBtn) enterBtn.addEventListener('click', enterWorld);
 
-function startCountdown() {
-  const nums = {
-    days: document.querySelector('[data-unit="days"]'),
-    hours: document.querySelector('[data-unit="hours"]'),
-    minutes: document.querySelector('[data-unit="minutes"]'),
-    seconds: document.querySelector('[data-unit="seconds"]'),
-  };
+  /* starfield behind the entrance */
+  (function initSky() {
+    var canvas = $('#entranceSky');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var stars = [];
+    var w = 0;
+    var h = 0;
+    var raf = null;
 
-  const tick = () => {
-    if (isBirthdayToday()) {
-      Object.values(nums).forEach((el) => (el.textContent = "00"));
-      document.getElementById("celebrate").hidden = false;
-      document.getElementById("countdown-note").textContent =
-        config.birthday.year && config.birthday.year > 1900
-          ? `Turning ${new Date().getFullYear() - config.birthday.year}. Not that anyone's counting.`
-          : "It only comes around once a year. Make it count.";
-      return;
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = [];
+      var count = Math.min(140, Math.round((w * h) / 12000));
+      for (var i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.3 + 0.3,
+          a: Math.random() * Math.PI,
+          s: Math.random() * 0.018 + 0.004
+        });
+      }
     }
 
-    const diff = Math.max(0, nextBirthday() - new Date());
-    const totalSeconds = Math.floor(diff / 1000);
-    const pad = (n) => String(n).padStart(2, "0");
-
-    nums.days.textContent = pad(Math.floor(totalSeconds / 86400));
-    nums.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
-    nums.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
-    nums.seconds.textContent = pad(totalSeconds % 60);
-  };
-
-  tick();
-  setInterval(tick, 1000);
-}
-
-/* ---------- cake ---------- */
-function buildCake() {
-  const wrap = document.getElementById("candles");
-  const status = document.getElementById("cake-status");
-  const relight = document.getElementById("relight");
-  const count = Math.max(1, Math.min(12, config.candles || 5));
-
-  const makeCandles = () => {
-    wrap.innerHTML = "";
-    for (let i = 0; i < count; i++) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "candle";
-      btn.setAttribute("aria-label", `Blow out candle ${i + 1}`);
-      const flame = document.createElement("span");
-      flame.className = "flame";
-      btn.appendChild(flame);
-      wrap.appendChild(btn);
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < stars.length; i++) {
+        var st = stars[i];
+        st.a += st.s;
+        var alpha = 0.28 + Math.abs(Math.sin(st.a)) * 0.6;
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(240, 223, 190,' + alpha.toFixed(3) + ')';
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (!reduced) raf = window.requestAnimationFrame(draw);
+      else raf = null;
     }
-    status.textContent = "Tap a flame to blow out a candle.";
-    status.classList.remove("is-done");
-    relight.hidden = true;
-  };
 
-  wrap.addEventListener("click", (event) => {
-    const candle = event.target.closest(".candle");
-    if (!candle || candle.classList.contains("is-out")) return;
+    size();
+    if (reduced) draw();
+    else raf = window.requestAnimationFrame(draw);
 
-    candle.classList.add("is-out");
-    candle.setAttribute("aria-label", "Candle blown out");
-    burst(28, candle.getBoundingClientRect());
+    window.addEventListener('resize', function () {
+      size();
+      if (reduced) draw();
+      else if (!raf) raf = window.requestAnimationFrame(draw);
+    });
 
-    const remaining = wrap.querySelectorAll(".candle:not(.is-out)").length;
-    if (remaining === 0) {
-      status.textContent = "Wish made. I hope it finds you. ✨";
-      status.classList.add("is-done");
-      relight.hidden = false;
-      burst(160);
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') enterWorld();
+    });
+  })();
+
+  /* ---------------------------------------------------------
+     2. Progress bar + active nav link
+     --------------------------------------------------------- */
+  var progressBar = $('#progressBar');
+
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? window.scrollY / max : 0;
+    if (progressBar) progressBar.style.transform = 'scaleX(' + Math.min(Math.max(pct, 0), 1).toFixed(4) + ')';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var navLinks = $$('.nav__links a');
+  var sections = $$('main section[id]');
+  if (sections.length && navLinks.length && 'IntersectionObserver' in window) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (link) {
+          link.classList.toggle('is-active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function (s) { navObserver.observe(s); });
+  }
+
+  $$('[data-scroll]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = $(btn.getAttribute('data-scroll'));
+      if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    });
+  });
+
+  /* ---------------------------------------------------------
+     3. Scroll reveals
+     --------------------------------------------------------- */
+  var revealItems = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduced) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealItems.forEach(function (el, i) {
+      if (!el.style.getPropertyValue('--i')) el.style.setProperty('--i', String(i % 4));
+      revealObserver.observe(el);
+    });
+  } else {
+    revealItems.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ---------------------------------------------------------
+     4. Photo placeholders
+     --------------------------------------------------------- */
+  var PHOTO_DIR = 'assets/photos/';
+  var EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
+
+  function mountPhoto(el) {
+    var id = el.getAttribute('data-photo');
+    if (!id || el.getAttribute('data-mounted') === '1') return;
+    el.setAttribute('data-mounted', '1');
+
+    var target = el.querySelector('[data-photo-slot]') || el;
+    var ratio = el.getAttribute('data-ratio') || '4:5';
+    var mood = el.getAttribute('data-mood') || 'Romantic';
+    var desc = el.getAttribute('data-desc') || 'Add ' + id + ' here.';
+
+    var frame = document.createElement('div');
+    frame.className = 'photo__frame';
+    frame.style.aspectRatio = ratio.replace(':', ' / ');
+    frame.innerHTML =
+      '<span class="photo__badge">' + id + '</span>' +
+      '<span class="photo__placeholder">' +
+        '<span class="photo__desc">' + desc + '</span>' +
+        '<span class="photo__meta">' + mood + ' &middot; ' + ratio + '</span>' +
+      '</span>';
+    target.appendChild(frame);
+
+    (function tryLoad(i) {
+      if (i >= EXTENSIONS.length) {
+        el.setAttribute('data-loaded', '0');
+        return;
+      }
+      var img = new Image();
+      img.className = 'photo__img';
+      img.alt = el.getAttribute('data-alt') || desc;
+      img.decoding = 'async';
+      img.loading = 'lazy';
+      img.addEventListener('load', function () {
+        frame.appendChild(img);
+        frame.classList.add('is-filled');
+        el.setAttribute('data-loaded', '1');
+        el.setAttribute('data-src', img.getAttribute('src') || '');
+      });
+      img.addEventListener('error', function () { tryLoad(i + 1); });
+      img.src = PHOTO_DIR + id + '.' + EXTENSIONS[i];
+    })(0);
+  }
+
+  $$('[data-photo]').forEach(mountPhoto);
+  var photos = $$('[data-photo]');
+
+  /* ---------------------------------------------------------
+     5. Lightbox
+     --------------------------------------------------------- */
+  var lightbox = $('#lightbox');
+  var lbMedia = $('#lightboxMedia');
+  var lbTitle = $('#lightboxTitle');
+  var lbDesc = $('#lightboxDesc');
+  var lbHint = $('#lightboxHint');
+  var lbClose = $('#lightboxClose');
+  var lbPrev = $('#lightboxPrev');
+  var lbNext = $('#lightboxNext');
+  var lbIndex = 0;
+  var lbLastFocus = null;
+
+  function openLightbox(index) {
+    if (!lightbox || !photos.length) return;
+    lbIndex = (index + photos.length) % photos.length;
+    var el = photos[lbIndex];
+    var id = el.getAttribute('data-photo');
+    var desc = el.getAttribute('data-desc') || '';
+    var ratio = el.getAttribute('data-ratio') || '4:5';
+    var mood = el.getAttribute('data-mood') || 'Romantic';
+
+    lbMedia.innerHTML = '';
+    if (el.getAttribute('data-loaded') === '1') {
+      var img = new Image();
+      img.className = 'lightbox__img';
+      img.src = el.getAttribute('data-src');
+      img.alt = el.getAttribute('data-alt') || desc;
+      lbMedia.appendChild(img);
+      lbHint.textContent = '';
     } else {
-      status.textContent = `${remaining} candle${remaining === 1 ? "" : "s"} to go.`;
-    }
-  });
-
-  relight.addEventListener("click", () => {
-    makeCandles();
-    status.textContent = "Relit. Go on, try again.";
-  });
-
-  makeCandles();
-}
-
-/* ---------- memories + wishes ---------- */
-function renderMemories() {
-  const grid = document.getElementById("gallery");
-  grid.innerHTML = "";
-
-  config.memories.forEach((memory, index) => {
-    const card = document.createElement("figure");
-    card.className = `memory m-${index % 6}`;
-    card.style.margin = "0";
-
-    if (memory.image) {
-      const img = document.createElement("img");
-      img.src = memory.image;
-      img.alt = memory.title;
-      img.loading = "lazy";
-      card.appendChild(img);
+      var ph = document.createElement('div');
+      ph.className = 'lightbox__placeholder';
+      ph.innerHTML =
+        '<span>' + id + '</span>' +
+        '<p>' + desc + '</p>' +
+        '<p class="lightbox__hint">' + mood + ' &middot; ' + ratio + '</p>';
+      lbMedia.appendChild(ph);
+      lbHint.textContent = 'Placeholder — save a photo as ' + id + '.jpg in assets/photos/ and it shows up here.';
     }
 
-    const caption = document.createElement("figcaption");
-    caption.className = "memory-caption";
+    lbTitle.textContent = id;
+    lbDesc.textContent = desc;
+    lbLastFocus = document.activeElement;
+    lightbox.hidden = false;
+    body.classList.add('lb-open');
+    window.requestAnimationFrame(function () { lightbox.classList.add('is-open'); });
+    if (lbClose) lbClose.focus();
+  }
 
-    const title = document.createElement("p");
-    title.className = "memory-title";
-    title.textContent = memory.title;
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.classList.remove('is-open');
+    body.classList.remove('lb-open');
+    window.setTimeout(function () {
+      lightbox.hidden = true;
+      lbMedia.innerHTML = '';
+    }, 320);
+    if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus();
+  }
 
-    const text = document.createElement("p");
-    text.className = "memory-text";
-    text.textContent = memory.text;
-
-    caption.append(title, text);
-    card.appendChild(caption);
-    grid.appendChild(card);
+  document.addEventListener('click', function (e) {
+    var hit = e.target.closest ? e.target.closest('[data-photo]') : null;
+    if (!hit || hit.closest('#lightbox')) return;
+    var i = photos.indexOf(hit);
+    if (i > -1) openLightbox(i);
   });
-}
 
-function renderWishes() {
-  const list = document.getElementById("wishes-list");
-  list.innerHTML = "";
-
-  config.wishes.forEach((wish) => {
-    const card = document.createElement("article");
-    card.className = "wish";
-
-    const text = document.createElement("p");
-    text.className = "wish-text";
-    text.textContent = wish.text;
-
-    const from = document.createElement("p");
-    from.className = "wish-from";
-    from.textContent = wish.from;
-
-    card.append(text, from);
-    list.appendChild(card);
-  });
-}
-
-/* ---------- confetti ---------- */
-const canvas = document.getElementById("confetti");
-const ctx = canvas.getContext("2d");
-const colors = ["#d8426a", "#d8a24a", "#ffd6df", "#8f74c4", "#58a99a", "#e07a4f"];
-let particles = [];
-let rafId = null;
-
-function sizeCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.floor(window.innerWidth * dpr);
-  canvas.height = Math.floor(window.innerHeight * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-function burst(count, rect) {
-  if (reducedMotion) return;
-
-  const w = window.innerWidth;
-  const originX = rect ? rect.left + rect.width / 2 : w / 2;
-  const originY = rect ? rect.top + rect.height / 2 : window.innerHeight * 0.42;
-
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x: originX,
-      y: originY,
-      vx: (Math.random() - 0.5) * 9,
-      vy: -Math.random() * 9 - 2,
-      size: 4 + Math.random() * 6,
-      color: colors[(Math.random() * colors.length) | 0],
-      rotation: Math.random() * Math.PI,
-      spin: (Math.random() - 0.5) * 0.3,
-      life: 1,
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbPrev) lbPrev.addEventListener('click', function () { openLightbox(lbIndex - 1); });
+  if (lbNext) lbNext.addEventListener('click', function () { openLightbox(lbIndex + 1); });
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
     });
   }
 
-  if (!rafId) rafId = requestAnimationFrame(draw);
-}
-
-function draw() {
-  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-  particles = particles.filter((p) => p.life > 0 && p.y < window.innerHeight + 60);
-
-  particles.forEach((p) => {
-    p.vy += 0.18;
-    p.vx *= 0.995;
-    p.x += p.vx;
-    p.y += p.vy;
-    p.rotation += p.spin;
-    p.life -= 0.004;
-
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, p.life);
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rotation);
-    ctx.fillStyle = p.color;
-    ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-    ctx.restore();
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+    if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
   });
 
-  if (particles.length) {
-    rafId = requestAnimationFrame(draw);
-  } else {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    rafId = null;
+  /* ---------------------------------------------------------
+     6. Cake
+     --------------------------------------------------------- */
+  var candleWrap = $('#candles');
+  var wishMessage = $('#wishMessage');
+  var relight = $('#relight');
+
+  if (candleWrap) {
+    for (var c = 0; c < 5; c++) {
+      (function (n) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'candle';
+        b.setAttribute('aria-label', 'Candle ' + (n + 1) + ' — tap to blow it out');
+        b.innerHTML = '<span class="candle__flame"></span>';
+        b.addEventListener('click', function () { blowOut(b); });
+        candleWrap.appendChild(b);
+      })(c);
+    }
   }
-}
 
-/* ---------- reveal on scroll ---------- */
-function setupReveal() {
-  const targets = document.querySelectorAll(".section h2, .section-note, .countdown, .gallery, .wishes, .letter, .cake-wrap");
-  if (reducedMotion || !("IntersectionObserver" in window)) return;
+  function blowOut(btn) {
+    if (btn.classList.contains('is-out')) return;
+    btn.classList.add('is-out');
+    btn.setAttribute('aria-label', 'Candle blown out');
+    var rect = btn.getBoundingClientRect();
+    burstAt(rect.left + rect.width / 2, rect.top + 4, 8, 0.42);
 
-  targets.forEach((el) => el.classList.add("reveal"));
+    var all = $$('.candle', candleWrap);
+    var out = all.filter(function (el) { return el.classList.contains('is-out'); }).length;
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
+    if (out === all.length && wishMessage) {
+      wishMessage.textContent = 'All five out. Wish locked in. Do not tell me what it was — I already know you wished for more of me.';
+      wishMessage.classList.add('is-shown');
+      if (relight) relight.hidden = false;
+      burst(0.5, 0.55, 130);
+    }
+  }
+
+  if (relight) {
+    relight.addEventListener('click', function () {
+      $$('.candle', candleWrap).forEach(function (el, i) {
+        el.classList.remove('is-out');
+        el.setAttribute('aria-label', 'Candle ' + (i + 1) + ' — tap to blow it out');
       });
-    },
-    { threshold: 0.15 }
-  );
+      if (wishMessage) {
+        wishMessage.classList.remove('is-shown');
+        wishMessage.textContent = '';
+      }
+      relight.hidden = true;
+    });
+  }
 
-  targets.forEach((el) => observer.observe(el));
-}
-
-/* ---------- boot ---------- */
-setName();
-renderMemories();
-renderWishes();
-startCountdown();
-buildCake();
-setupReveal();
-sizeCanvas();
-window.addEventListener("resize", sizeCanvas);
-
-if (!reducedMotion) {
-  window.addEventListener("load", () => burst(90));
-  document.querySelectorAll(".btn").forEach((btn) => {
-    btn.addEventListener("click", () => burst(40));
+  /* ---------------------------------------------------------
+     7. Roasts + notes
+     --------------------------------------------------------- */
+  $$('.roast').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var open = card.classList.toggle('is-open');
+      card.setAttribute('aria-expanded', String(open));
+    });
   });
-}
+
+  $$('.note').forEach(function (note) {
+    note.addEventListener('click', function () {
+      var open = note.classList.toggle('is-open');
+      note.setAttribute('aria-expanded', String(open));
+      if (open) {
+        var rect = note.getBoundingClientRect();
+        burstAt(rect.left + rect.width / 2, rect.top + rect.height / 2, 14, 0.5);
+      }
+    });
+  });
+
+  /* ---------------------------------------------------------
+     8. Letter
+     --------------------------------------------------------- */
+  var openLetter = $('#openLetter');
+  var letterBody = $('#letterBody');
+
+  if (openLetter && letterBody) {
+    openLetter.addEventListener('click', function () {
+      var isOpen = openLetter.getAttribute('aria-expanded') === 'true';
+      openLetter.setAttribute('aria-expanded', String(!isOpen));
+      openLetter.textContent = isOpen ? 'Open the letter' : 'Fold it back up';
+
+      if (isOpen) {
+        letterBody.classList.remove('is-open');
+        window.setTimeout(function () { letterBody.hidden = true; }, 250);
+      } else {
+        letterBody.hidden = false;
+        window.requestAnimationFrame(function () { letterBody.classList.add('is-open'); });
+        letterBody.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        burst(0.5, 0.45, 50);
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
+     9. Footer secret
+     --------------------------------------------------------- */
+  var secretHeart = $('#secretHeart');
+  var secretText = $('#secretText');
+
+  if (secretHeart && secretText) {
+    secretHeart.addEventListener('click', function () {
+      secretText.hidden = false;
+      window.requestAnimationFrame(function () { secretText.classList.add('is-shown'); });
+      var rect = secretHeart.getBoundingClientRect();
+      burstAt(rect.left + rect.width / 2, rect.top, 40, 0.8);
+    });
+  }
+
+  /* ---------------------------------------------------------
+     10. Gentle parallax on the hero decorations
+     --------------------------------------------------------- */
+  var decor = $('.hero__decor');
+  if (decor && !reduced) {
+    window.addEventListener('pointermove', function (e) {
+      var x = e.clientX / window.innerWidth - 0.5;
+      var y = e.clientY / window.innerHeight - 0.5;
+      decor.style.setProperty('--mx', (x * 26).toFixed(1) + 'px');
+      decor.style.setProperty('--my', (y * 20).toFixed(1) + 'px');
+    }, { passive: true });
+  }
+
+  /* ---------------------------------------------------------
+     11. Confetti
+     --------------------------------------------------------- */
+  var canvas = $('#confetti');
+  var cctx = canvas ? canvas.getContext('2d') : null;
+  var bits = [];
+  var confettiRaf = null;
+  var COLORS = ['#c9465f', '#d3a34c', '#e8c98c', '#cfc2de', '#f7d9dd', '#f0b7c2'];
+
+  function sizeConfetti() {
+    if (!canvas || !cctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  if (canvas && cctx) {
+    sizeConfetti();
+    window.addEventListener('resize', sizeConfetti);
+  }
+
+  function burstAt(cx, cy, count, power) {
+    if (!cctx || reduced) return;
+    var strength = power || 1;
+    for (var i = 0; i < count; i++) {
+      bits.push({
+        x: cx,
+        y: cy,
+        vx: (Math.random() - 0.5) * 13 * strength,
+        vy: (Math.random() - 1.1) * 11 * strength,
+        g: 0.22 + Math.random() * 0.16,
+        w: 4 + Math.random() * 6,
+        h: 6 + Math.random() * 8,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.32,
+        life: 1,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)]
+      });
+    }
+    if (!confettiRaf) confettiRaf = window.requestAnimationFrame(tick);
+  }
+
+  function burst(xRatio, yRatio, count) {
+    burstAt(window.innerWidth * (xRatio || 0.5), window.innerHeight * (yRatio || 0.5), count, 1);
+  }
+
+  function tick() {
+    cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (var i = bits.length - 1; i >= 0; i--) {
+      var p = bits[i];
+      p.vy += p.g;
+      p.vx *= 0.995;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life -= 0.005;
+
+      if (p.life <= 0 || p.y > window.innerHeight + 60) {
+        bits.splice(i, 1);
+        continue;
+      }
+
+      cctx.save();
+      cctx.translate(p.x, p.y);
+      cctx.rotate(p.rot);
+      cctx.globalAlpha = Math.max(p.life, 0);
+      cctx.fillStyle = p.color;
+      cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      cctx.restore();
+    }
+
+    if (bits.length) {
+      confettiRaf = window.requestAnimationFrame(tick);
+    } else {
+      confettiRaf = null;
+      cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+  }
+})();
