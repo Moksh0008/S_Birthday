@@ -11,22 +11,22 @@ so there are never broken images.
 | ---------- | ---------------- | ---- | --------------- |
 | `pic1.jpg` | Birthday hero polaroid | Warm, celebratory | 4:5 |
 
-## Five years of us (tap a year to open it)
+## Our story (tap a milestone to open it)
 
-| File       | Where it appears | Mood | Suggested ratio |
-| ---------- | ---------------- | ---- | --------------- |
-| `pic4.jpg` | Year 1 — one of your oldest photos | Nostalgic | 4:5 |
-| `pic5.jpg` | Year 2 — a favourite from the journey | Romantic | 4:5 |
-| `pic6.jpg` | Year 3 — a funny / silly moment | Playful | 1:1 |
-| `pic7.jpg` | Year 4 — your favourite photo of the two of you | Emotional | 4:5 |
-| `pic8.jpg` | Year 5 — a recent photo | Celebrating | 4:5 |
+| File       | Milestone | Mood | Suggested ratio |
+| ---------- | --------- | ---- | --------------- |
+| `pic4.jpg` | 4th grade — St. Alphonsa's School | Nostalgic | 4:5 |
+| `pic5.jpg` | Avinash College of Commerce | Nostalgic | 4:5 |
+| `pic6.jpg` | College Day | Playful | 1:1 |
+| `pic7.jpg` | Final year — the proposal | Emotional | 4:5 |
+| `pic8.jpg` | Still us — a recent photo | Celebrating | 4:5 |
 
 ## Gallery
 
 | File        | Where it appears | Mood | Suggested ratio |
 | ----------- | ---------------- | ---- | --------------- |
-| `pic10.jpg` | Gallery 1 — ridiculous and happy | Funny | 4:5 |
-| `pic12.jpg` | Gallery 2 — favourite candid | Nostalgic | 1:1 |
+| `pic10.jpg` | Gallery 1 — us, unedited | Funny | 4:5 |
+| `pic12.jpg` | Gallery 2 — your face, mid-laugh | Nostalgic | 1:1 |
 
 `pic2`, `pic3`, `pic9`, `pic11` and `pic13`–`pic15` are free for later; nothing
 on the page uses them at the moment.

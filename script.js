@@ -744,6 +744,26 @@
     });
   });
 
+  /* why i love you — one line at a time */
+  var loveItems = $$('.love');
+
+  loveItems.forEach(function (item) {
+    var head = item.querySelector('.love__head');
+    if (!head) return;
+    head.addEventListener('click', function () {
+      var open = !item.classList.contains('is-open');
+      loveItems.forEach(function (other) {
+        if (other !== item) {
+          other.classList.remove('is-open');
+          var otherHead = other.querySelector('.love__head');
+          if (otherHead) otherHead.setAttribute('aria-expanded', 'false');
+        }
+      });
+      item.classList.toggle('is-open', open);
+      head.setAttribute('aria-expanded', String(open));
+    });
+  });
+
   $$('.note').forEach(function (note) {
     note.addEventListener('click', function () {
       var open = note.classList.toggle('is-open');
@@ -859,6 +879,34 @@
         letterBody.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
         burst(0.5, 0.45, 50);
       }
+    });
+  }
+
+  /* ---------------------------------------------------------
+     8b. ALAGEY — our own word for I love you
+     --------------------------------------------------------- */
+  var alageyBtn = $('#alageyBtn');
+  var alageyReveal = $('#alageyReveal');
+
+  if (alageyBtn && alageyReveal) {
+    alageyBtn.addEventListener('click', function () {
+      var isOpen = alageyBtn.getAttribute('aria-expanded') === 'true';
+
+      if (isOpen) {
+        alageyBtn.setAttribute('aria-expanded', 'false');
+        alageyReveal.classList.remove('is-shown');
+        window.setTimeout(function () {
+          if (alageyBtn.getAttribute('aria-expanded') !== 'true') alageyReveal.hidden = true;
+        }, 300);
+        return;
+      }
+
+      alageyBtn.setAttribute('aria-expanded', 'true');
+      alageyReveal.hidden = false;
+      window.requestAnimationFrame(function () { alageyReveal.classList.add('is-shown'); });
+
+      var rect = alageyBtn.getBoundingClientRect();
+      burstAt(rect.left + rect.width / 2, rect.top, 26, 0.6);
     });
   }
 

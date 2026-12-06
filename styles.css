@@ -2886,6 +2886,149 @@ section[id] { scroll-margin-top: 0.5rem; }
   margin-top: 2.2rem;
   text-align: center;
 }
+
+/* ---------- 22. OUR REAL STORY ----------
+   Six real habits, seven real reasons and our own word for
+   I love you. Everything stays collapsed until it is tapped,
+   so the page keeps its length. */
+
+/* roast cards get shorter, not bigger */
+.roast { padding: 0.9rem 2.4rem 0.9rem 1rem; gap: 0.2rem; }
+.roast__title { font-size: 1.05rem; line-height: 1.25; }
+.roast__line { font-size: 0.9rem; line-height: 1.55; }
+.roast.is-open { padding-bottom: 1rem; }
+.roasts .section-lede { margin-top: 0.45rem; font-size: 0.92rem; }
+
+/* why i love you — one line, one tap */
+.love {
+  display: block;
+  padding: 0;
+  gap: 0;
+}
+.love:hover { padding-left: 0; background: none; }
+
+.love__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.8rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.love__num {
+  flex: 0 0 auto;
+  min-width: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--rose);
+  opacity: 0.5;
+}
+.love__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ink);
+  transition: color 0.35s var(--ease);
+}
+.love.is-open .love__title { color: var(--rose-deep); }
+
+.love__chevron {
+  position: relative;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+}
+.love__chevron::before,
+.love__chevron::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: var(--rose);
+  opacity: 0.75;
+  transition: transform 0.35s var(--ease);
+}
+.love__chevron::after { transform: rotate(90deg); }
+.love.is-open .love__chevron::after { transform: rotate(0deg); }
+
+.love__text {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin: 0;
+  padding-left: 2.25rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  transition: max-height 0.4s var(--ease), opacity 0.35s var(--ease),
+              padding-bottom 0.4s var(--ease);
+}
+.love.is-open .love__text {
+  max-height: 6rem;
+  opacity: 1;
+  padding-bottom: 0.8rem;
+}
+
+/* ALAGEY — the footer secret */
+.alagey {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin: 0 0 1rem;
+  padding: 0.3rem 1rem;
+  border: 1px dashed rgba(232, 201, 140, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 248, 242, 0.04);
+  color: var(--gold-soft);
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  transition: background 0.35s var(--ease), border-color 0.35s var(--ease),
+              letter-spacing 0.35s var(--ease);
+}
+.alagey:hover,
+.alagey[aria-expanded="true"] {
+  background: rgba(232, 201, 140, 0.12);
+  border-color: rgba(232, 201, 140, 0.75);
+}
+.alagey[aria-expanded="true"] { letter-spacing: 0.14em; opacity: 0.7; }
+
+.alagey__reveal {
+  max-width: 26ch;
+  margin: 0 auto 1.4rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.alagey__reveal.is-shown { opacity: 1; transform: none; }
+.alagey__split {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--cream);
+}
+.alagey__split span { color: var(--gold-soft); }
+.alagey__note {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: rgba(255, 248, 242, 0.7);
+}
 .five__next-line {
   margin-bottom: 1rem;
   font-size: 0.76rem;
