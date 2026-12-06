@@ -169,6 +169,7 @@
       if (stopSky) stopSky();
       var target = document.getElementById('birthday');
       if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      startBirthday();
       burst(0.5, 0.6, 120);
     }, reduced ? 120 : 900);
   }
@@ -598,11 +599,15 @@
   });
 
   /* ---------------------------------------------------------
-     6. Cake
+     6. The birthday cake
      --------------------------------------------------------- */
   var candleWrap = $('#candles');
+  var cakeStage = $('#cakeStage');
   var wishMessage = $('#wishMessage');
   var relight = $('#relight');
+  var blowBtn = $('#blowCandles');
+
+  function candles() { return $$('.candle', candleWrap); }
 
   if (candleWrap) {
     for (var c = 0; c < 5; c++) {
@@ -610,7 +615,7 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'candle';
-        b.setAttribute('aria-label', 'Candle ' + (n + 1) + ' — tap to blow it out');
+        b.setAttribute('aria-label', 'Candle ' + (n + 1) + ' of 5 — tap to blow it out');
         b.innerHTML = '<span class="candle__flame"></span>';
         b.addEventListener('click', function () { blowOut(b); });
         candleWrap.appendChild(b);
@@ -618,34 +623,71 @@
     }
   }
 
+  function smokeAt(rect) {
+    if (!cakeStage || reduced) return;
+    var host = cakeStage.getBoundingClientRect();
+    for (var i = 0; i < 4; i++) {
+      (function (n) {
+        var puff = document.createElement('span');
+        puff.className = 'smoke';
+        puff.style.left = (rect.left - host.left + rect.width / 2 - 5) + 'px';
+        puff.style.bottom = (host.bottom - rect.top + 6) + 'px';
+        puff.style.setProperty('--sx', ((Math.random() - 0.5) * 30).toFixed(0) + 'px');
+        puff.style.setProperty('--sd', (1.3 + Math.random() * 0.9).toFixed(1) + 's');
+        cakeStage.appendChild(puff);
+        window.setTimeout(function () {
+          if (puff.parentNode) puff.parentNode.removeChild(puff);
+        }, 2600 + n * 120);
+      })(i);
+    }
+  }
+
+  function showWish() {
+    if (!wishMessage) return;
+    wishMessage.hidden = false;
+    window.requestAnimationFrame(function () { wishMessage.classList.add('is-shown'); });
+    if (blowBtn) blowBtn.disabled = true;
+    if (relight) relight.hidden = false;
+  }
+
   function blowOut(btn) {
-    if (btn.classList.contains('is-out')) return;
+    if (!btn || btn.classList.contains('is-out')) return;
     btn.classList.add('is-out');
     btn.setAttribute('aria-label', 'Candle blown out');
     var rect = btn.getBoundingClientRect();
-    burstAt(rect.left + rect.width / 2, rect.top + 4, 8, 0.42);
+    smokeAt(rect);
+    burstAt(rect.left + rect.width / 2, rect.top + 4, 9, 0.4);
 
-    var all = $$('.candle', candleWrap);
+    var all = candles();
     var out = all.filter(function (el) { return el.classList.contains('is-out'); }).length;
-
-    if (out === all.length && wishMessage) {
-      wishMessage.textContent = 'All five out. Wish locked in. Do not tell me what it was — I already know you wished for more of me.';
-      wishMessage.classList.add('is-shown');
-      if (relight) relight.hidden = false;
-      burst(0.5, 0.55, 130);
+    if (all.length && out === all.length) {
+      showWish();
+      burst(0.5, 0.55, 150);
+      chime();
     }
+  }
+
+  if (blowBtn) {
+    blowBtn.addEventListener('click', function () {
+      var all = candles();
+      if (!all.length) return;
+      all.forEach(function (el, i) {
+        window.setTimeout(function () { blowOut(el); }, reduced ? 40 * i : 220 * i);
+      });
+    });
   }
 
   if (relight) {
     relight.addEventListener('click', function () {
-      $$('.candle', candleWrap).forEach(function (el, i) {
+      candles().forEach(function (el, i) {
         el.classList.remove('is-out');
-        el.setAttribute('aria-label', 'Candle ' + (i + 1) + ' — tap to blow it out');
+        el.setAttribute('aria-label', 'Candle ' + (i + 1) + ' of 5 — tap to blow it out');
       });
       if (wishMessage) {
         wishMessage.classList.remove('is-shown');
-        wishMessage.textContent = '';
+        wishMessage.hidden = true;
       }
+      if (blowBtn) blowBtn.disabled = false;
       relight.hidden = true;
     });
   }
@@ -707,6 +749,41 @@
       window.requestAnimationFrame(function () { secretText.classList.add('is-shown'); });
       var rect = secretHeart.getBoundingClientRect();
       burstAt(rect.left + rect.width / 2, rect.top, 40, 0.8);
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Birthday arrival
+     --------------------------------------------------------- */
+  var bdayIntro = document.getElementById('birthday');
+  if (bdayIntro) bdayIntro.classList.add('is-armed');
+
+  function startBirthday() {
+    if (!bdayIntro || bdayIntro.classList.contains('is-live')) return;
+    window.setTimeout(function () {
+      bdayIntro.classList.add('is-live');
+      if (!reduced) burst(0.5, 0.32, 85);
+    }, reduced ? 0 : 340);
+  }
+
+  /* ---------------------------------------------------------
+     The gift box
+     --------------------------------------------------------- */
+  var giftBox = $('#giftBox');
+  var giftMessage = $('#giftMessage');
+
+  if (giftBox) {
+    giftBox.addEventListener('click', function () {
+      if (giftBox.classList.contains('is-open')) return;
+      giftBox.classList.add('is-open');
+      giftBox.setAttribute('aria-expanded', 'true');
+      var rect = giftBox.getBoundingClientRect();
+      burstAt(rect.left + rect.width / 2, rect.top + rect.height * 0.24, 70, 0.85);
+      chime();
+      if (giftMessage) {
+        giftMessage.hidden = false;
+        window.requestAnimationFrame(function () { giftMessage.classList.add('is-shown'); });
+      }
     });
   }
 

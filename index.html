@@ -117,8 +117,33 @@
 
 <main id="top" tabindex="-1">
 
-  <!-- ===================== 1. BIRTHDAY ===================== -->
-  <section class="hero" id="birthday">
+  <!-- ===================== 1A. BIRTHDAY ARRIVAL ===================== -->
+  <section class="bday-intro" id="birthday">
+    <div class="bday-intro__decor" aria-hidden="true">
+      <span class="balloon balloon--1"></span>
+      <span class="balloon balloon--2"></span>
+      <span class="balloon balloon--3"></span>
+      <span class="balloon balloon--4"></span>
+      <span class="balloon balloon--5"></span>
+      <span class="balloon balloon--6"></span>
+      <span class="spark spark--1"></span>
+      <span class="spark spark--2"></span>
+      <span class="spark spark--3"></span>
+      <span class="spark spark--4"></span>
+      <span class="spark spark--5"></span>
+    </div>
+
+    <div class="wrap bday-intro__inner">
+      <p class="eyebrow bday-intro__eyebrow">Birthday mode: on</p>
+      <h1 class="bday-intro__question">WAITTT... SOMEONE'S BIRTHDAY?! 👀</h1>
+      <p class="bday-intro__answer">YESSS! IT'S YOUR DAY, SHYAM!! 🎂</p>
+      <p class="bday-intro__sub">Today, the universe has officially decided to celebrate its favourite headache.</p>
+      <p class="bday-badge">THE BIRTHDAY BOY HAS ARRIVED 👑</p>
+    </div>
+  </section>
+
+  <!-- ===================== 1B. BIRTHDAY HERO ===================== -->
+  <section class="hero" id="birthday-hero">
     <div class="hero__decor" aria-hidden="true">
       <span class="float float--1">✦</span>
       <span class="float float--2">✧</span>
@@ -151,10 +176,10 @@
       </div>
 
       <div class="hero__photo">
-        <!-- [IMAGE PLACEHOLDER: pic1] Description: Shyam on his birthday, or the two of you
+        <!-- [IMAGE PLACEHOLDER: pic4] Description: Shyam on his birthday, or the two of you
              mid-laugh. Mood: Warm and celebratory. Aspect ratio: 4:5.
-             File: assets/photos/pic1.jpg -->
-        <figure class="polaroid polaroid--hero" data-photo="pic1" data-mood="Warm" data-ratio="4:5"
+             File: assets/photos/pic4.jpg -->
+        <figure class="polaroid polaroid--hero" data-photo="pic4" data-mood="Warm" data-ratio="4:5"
                 data-desc="Shyam on his birthday — or the two of you mid-laugh, whichever you love more."
                 data-alt="Shyam celebrating his birthday">
           <span class="polaroid__photo" data-photo-slot></span>
@@ -167,19 +192,169 @@
   <section class="cake-section" aria-labelledby="cakeTitle">
     <div class="wrap">
       <div class="cake-card" id="cake">
-        <p class="eyebrow eyebrow--rose">The cake</p>
-        <h3 class="h2" id="cakeTitle">Make a wish, Nana</h3>
-        <p class="muted">Tap every flame. Take your time. You are historically terrible at doing things quickly.</p>
+        <p class="eyebrow eyebrow--rose">Three layers, five candles, zero baking skill</p>
+        <h2 class="h2" id="cakeTitle">Okay birthday boy, make a wish! ✨</h2>
+        <p class="muted">One candle for every year you have survived me. Tap the flames if you want to do it yourself, or let me handle the drama.</p>
 
-        <div class="cake">
+        <div class="cake" id="cakeStage">
           <div class="cake__candles" id="candles"></div>
           <div class="cake__tier cake__tier--top"></div>
+          <div class="cake__tier cake__tier--middle"></div>
           <div class="cake__tier cake__tier--bottom"></div>
           <div class="cake__plate"></div>
         </div>
 
-        <p class="cake__wish" id="wishMessage" role="status" aria-live="polite"></p>
-        <button class="btn btn--ghost btn--small" id="relight" type="button" hidden>Light them again</button>
+        <div class="cake__actions">
+          <button class="btn btn--rose" id="blowCandles" type="button">BLOW THE CANDLES 🕯️</button>
+          <button class="btn btn--ghost btn--small" id="relight" type="button" hidden>Light them again</button>
+        </div>
+
+        <div class="cake__wish" id="wishMessage" role="status" aria-live="polite" hidden>
+          <p>I hope every little wish in your heart finds its way to you. You deserve happiness, success, endless laughter and all the beautiful things life has to offer.</p>
+          <p>And selfishly... I hope I get to be part of all of it. ❤️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 1C. BIRTHDAY NOTE ===================== -->
+  <section class="bday-letter" aria-labelledby="bdayLetterTitle">
+    <div class="wrap">
+      <div class="bday-letter__sheet reveal">
+        <p class="eyebrow eyebrow--rose">Handwritten, badly folded</p>
+        <h2 class="section-title" id="bdayLetterTitle">A Little Birthday Note From Your Bangaram 💌</h2>
+        <!-- EDIT: this whole letter is yours to rewrite; nothing else depends on it. -->
+        <div class="bday-letter__body">
+          <p class="bday-letter__lead">Happy Birthday, Shyam! ❤️</p>
+          <p>I don't know how to explain how special you are to me.</p>
+          <p>You make ordinary days feel special, turn little moments into beautiful memories and somehow manage to annoy me and make me smile at the same time.</p>
+          <p>I hope this year brings you everything you've been working for.</p>
+          <p>Keep smiling, keep growing, keep being your crazy self.</p>
+          <p>And never forget that there's one girl cheering for you, supporting you and loving you more than you probably realise.</p>
+          <p class="bday-letter__sign">Happy Birthday, Nana! ❤️<span>Saswatha, your Bangaram</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 1D. APPRECIATION WALL ===================== -->
+  <section class="bday-wall" aria-labelledby="bdayWallTitle">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow eyebrow--rose">Exhibit A through E</p>
+        <h2 class="section-title" id="bdayWallTitle">The birthday boy appreciation wall</h2>
+        <p class="section-lede">
+          Five certificates, all legally questionable, all completely true. Frame them if you like.
+        </p>
+      </header>
+
+      <div class="wall">
+        <article class="wall__card reveal">
+          <span class="wall__num">Certificate 01</span>
+          <p>"Officially the most handsome headache in my life."</p>
+          <span class="wall__seal">certified</span>
+        </article>
+        <article class="wall__card reveal">
+          <span class="wall__num">Certificate 02</span>
+          <p>"Professional at stealing my attention."</p>
+          <span class="wall__seal">certified</span>
+        </article>
+        <article class="wall__card reveal">
+          <span class="wall__num">Certificate 03</span>
+          <p>"Certified expert at annoying Saswatha."</p>
+          <span class="wall__seal">certified</span>
+        </article>
+        <article class="wall__card reveal">
+          <span class="wall__num">Certificate 04</span>
+          <p>"Somehow my favourite human, even when you're impossible."</p>
+          <span class="wall__seal">certified</span>
+        </article>
+        <article class="wall__card reveal">
+          <span class="wall__num">Certificate 05</span>
+          <p>"Five years later and I still haven't found a better person to annoy."</p>
+          <span class="wall__seal">certified</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 1E. BIRTHDAY PHOTOS ===================== -->
+  <section class="bday-photos" aria-labelledby="bdayPhotosTitle">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow eyebrow--rose">Evidence, birthday edition</p>
+        <h2 class="section-title" id="bdayPhotosTitle">Three photos of the birthday boy</h2>
+        <p class="section-lede">Hand-picked by me, which means I looked at them for far too long.</p>
+      </header>
+
+      <div class="bday-photos__grid">
+        <!-- [IMAGE PLACEHOLDER: pic1] Description: Shyam's best birthday photograph.
+             Mood: Birthday celebration. Aspect ratio: 4:5.
+             File: assets/photos/pic1.jpg -->
+        <button class="bday-shot reveal" type="button" data-photo="pic1" data-mood="Birthday celebration"
+                data-ratio="4:5" data-desc="Shyam's best birthday photograph — cake, candles, that face."
+                data-alt="Shyam on his birthday">
+          <span class="bday-shot__slot" data-photo-slot></span>
+          <span class="bday-shot__caption">pic1 — the birthday one</span>
+        </button>
+
+        <!-- [IMAGE PLACEHOLDER: pic2] Description: A favourite photograph of Shyam,
+             chosen by Saswatha. Mood: Admiration and affection. Aspect ratio: 4:5.
+             File: assets/photos/pic2.jpg -->
+        <button class="bday-shot reveal" type="button" data-photo="pic2" data-mood="Admiration"
+                data-ratio="4:5" data-desc="My favourite photo of you. Yes, that one. You know the one."
+                data-alt="A favourite photograph of Shyam">
+          <span class="bday-shot__slot" data-photo-slot></span>
+          <span class="bday-shot__caption">pic2 — my favourite</span>
+        </button>
+
+        <!-- [IMAGE PLACEHOLDER: pic3] Description: A funny or candid photograph.
+             Mood: Humour and playfulness. Aspect ratio: 4:5.
+             File: assets/photos/pic3.jpg -->
+        <button class="bday-shot reveal" type="button" data-photo="pic3" data-mood="Funny"
+                data-ratio="4:5" data-desc="The candid where you are mid-blink, mid-laugh, fully ridiculous."
+                data-alt="A funny candid photograph of Shyam">
+          <span class="bday-shot__slot" data-photo-slot></span>
+          <span class="bday-shot__caption">pic3 — the ridiculous one</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 1F. GIFT BOX ===================== -->
+  <section class="bday-gift" aria-labelledby="bdayGiftTitle">
+    <div class="wrap">
+      <div class="gift-card">
+        <p class="eyebrow eyebrow--rose">One more</p>
+        <h2 class="section-title" id="bdayGiftTitle">Okay... one more thing for you. 🎁</h2>
+        <p class="muted">Go on. It is not fragile, and it is not another shirt.</p>
+
+        <button class="gift" id="giftBox" type="button" aria-expanded="false" aria-controls="giftMessage">
+          <span class="gift__box" aria-hidden="true">
+            <span class="gift__lid"><span class="gift__bow"></span></span>
+            <span class="gift__body"><span class="gift__ribbon"></span></span>
+          </span>
+          <span class="gift__sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="sr-only">Open the gift</span>
+        </button>
+
+        <div class="gift__message" id="giftMessage" hidden>
+          <p>Your biggest gift isn't inside this box.</p>
+          <p>It's the five years of memories, laughter, madness and love that we've built together.</p>
+          <p>And I hope we get to make a million more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 1G. NEXT CHAPTER ===================== -->
+  <section class="bday-next" aria-labelledby="bdayNextTitle">
+    <div class="wrap">
+      <div class="bday-next__inner reveal">
+        <p class="eyebrow">Not done yet</p>
+        <h2 class="bday-next__title" id="bdayNextTitle">BUT WAIT... YOUR BIRTHDAY ISN'T THE ONLY REASON WE'RE HERE. 👀</h2>
+        <p class="bday-next__sub">There's another little celebration waiting for us.</p>
+        <button class="btn btn--glow" type="button" data-scroll="#years">LET'S RELIVE OUR FIVE YEARS ❤️</button>
       </div>
     </div>
   </section>
@@ -214,9 +389,9 @@
                 detail only the two of you remember.
               </p>
             </div>
-            <!-- [IMAGE PLACEHOLDER: pic2] Description: Your earliest photo together.
+            <!-- [IMAGE PLACEHOLDER: pic5] Description: Your earliest photo together.
                  Mood: Nostalgic. Aspect ratio: 4:5. -->
-            <figure class="photo" data-photo="pic2" data-mood="Nostalgic" data-ratio="4:5"
+            <figure class="photo" data-photo="pic5" data-mood="Nostalgic" data-ratio="4:5"
                     data-desc="Our first photograph together — the one where we both look nervous."
                     data-alt="Saswatha and Shyam in their first photo together"></figure>
           </div>
@@ -239,9 +414,9 @@
                 the inside joke, the night that turned into morning.
               </p>
             </div>
-            <!-- [IMAGE PLACEHOLDER: pic3] Description: An ordinary day together — café, street,
+            <!-- [IMAGE PLACEHOLDER: pic6] Description: An ordinary day together — café, street,
                  waiting somewhere. Mood: Cozy. Aspect ratio: 3:2. -->
-            <figure class="photo" data-photo="pic3" data-mood="Cozy" data-ratio="3:2"
+            <figure class="photo" data-photo="pic6" data-mood="Cozy" data-ratio="3:2"
                     data-desc="An ordinary day together — a café, a street, waiting for something."
                     data-alt="Saswatha and Shyam on an ordinary day"></figure>
           </div>
@@ -264,9 +439,9 @@
                 It is the funniest one, I promise.
               </p>
             </div>
-            <!-- [IMAGE PLACEHOLDER: pic4] Description: A playful, funny photo — you two making
+            <!-- [IMAGE PLACEHOLDER: pic7] Description: A playful, funny photo — you two making
                  faces or mid-laugh. Mood: Funny. Aspect ratio: 4:5. -->
-            <figure class="photo" data-photo="pic4" data-mood="Funny" data-ratio="4:5"
+            <figure class="photo" data-photo="pic7" data-mood="Funny" data-ratio="4:5"
                     data-desc="The two of us making faces at each other, mid-laugh."
                     data-alt="Saswatha and Shyam laughing and making faces"></figure>
           </div>
@@ -288,9 +463,9 @@
                 Add the hard thing you got through together — only as much as you want to share.
               </p>
             </div>
-            <!-- [IMAGE PLACEHOLDER: pic5] Description: A quiet, tender photo — holding hands,
+            <!-- [IMAGE PLACEHOLDER: pic8] Description: A quiet, tender photo — holding hands,
                  hugging, foreheads touching. Mood: Emotional. Aspect ratio: 3:4. -->
-            <figure class="photo" data-photo="pic5" data-mood="Emotional" data-ratio="3:4"
+            <figure class="photo" data-photo="pic8" data-mood="Emotional" data-ratio="3:4"
                     data-desc="A quiet one — holding hands, or your forehead against his."
                     data-alt="Saswatha and Shyam in a quiet, tender moment"></figure>
           </div>
@@ -313,9 +488,9 @@
                 yes, this is still him.
               </p>
             </div>
-            <!-- [IMAGE PLACEHOLDER: pic6] Description: A recent photo of the two of you,
+            <!-- [IMAGE PLACEHOLDER: pic9] Description: A recent photo of the two of you,
                  looking settled and happy. Mood: Romantic. Aspect ratio: 4:5. -->
-            <figure class="photo" data-photo="pic6" data-mood="Romantic" data-ratio="4:5"
+            <figure class="photo" data-photo="pic9" data-mood="Romantic" data-ratio="4:5"
                     data-desc="A recent photo of us — settled, happy, still here."
                     data-alt="A recent photo of Saswatha and Shyam together"></figure>
           </div>
@@ -474,58 +649,58 @@
       </header>
 
       <div class="gallery__grid">
-        <!-- [IMAGE PLACEHOLDER: pic7] Description: The ridiculous, happy photo.
+        <!-- [IMAGE PLACEHOLDER: pic10] Description: The ridiculous, happy photo.
              Mood: Funny. Aspect ratio: 4:5. -->
-        <button class="polaroid reveal" type="button" data-photo="pic7" data-mood="Funny" data-ratio="4:5"
+        <button class="polaroid reveal" type="button" data-photo="pic10" data-mood="Funny" data-ratio="4:5"
                 data-desc="The one where we look completely ridiculous and completely happy."
                 data-alt="Saswatha and Shyam being silly together">
           <span class="polaroid__photo" data-photo-slot></span>
-          <span class="polaroid__caption">pic7 — ridiculous and happy</span>
+          <span class="polaroid__caption">pic10 — ridiculous and happy</span>
         </button>
 
-        <!-- [IMAGE PLACEHOLDER: pic8] Description: A dressed-up photo, both of you looking good.
+        <!-- [IMAGE PLACEHOLDER: pic11] Description: A dressed-up photo, both of you looking good.
              Mood: Romantic. Aspect ratio: 3:4. -->
-        <button class="polaroid reveal" type="button" data-photo="pic8" data-mood="Romantic" data-ratio="3:4"
+        <button class="polaroid reveal" type="button" data-photo="pic11" data-mood="Romantic" data-ratio="3:4"
                 data-desc="The day we both made an effort and pretended it was normal."
                 data-alt="Saswatha and Shyam dressed up together">
           <span class="polaroid__photo" data-photo-slot></span>
-          <span class="polaroid__caption">pic8 — we clean up alright</span>
+          <span class="polaroid__caption">pic11 — we clean up alright</span>
         </button>
 
-        <!-- [IMAGE PLACEHOLDER: pic9] Description: A candid photo — laughing, no posing.
+        <!-- [IMAGE PLACEHOLDER: pic12] Description: A candid photo — laughing, no posing.
              Mood: Nostalgic. Aspect ratio: 1:1. -->
-        <button class="polaroid reveal" type="button" data-photo="pic9" data-mood="Nostalgic" data-ratio="1:1"
+        <button class="polaroid reveal" type="button" data-photo="pic12" data-mood="Nostalgic" data-ratio="1:1"
                 data-desc="A candid one — you laughing at something I said that was not even funny."
                 data-alt="A candid photo of Shyam laughing">
           <span class="polaroid__photo" data-photo-slot></span>
-          <span class="polaroid__caption">pic9 — my favourite candid</span>
+          <span class="polaroid__caption">pic12 — my favourite candid</span>
         </button>
 
-        <!-- [IMAGE PLACEHOLDER: pic10] Description: A travel / outing photo.
+        <!-- [IMAGE PLACEHOLDER: pic13] Description: A travel / outing photo.
              Mood: Adventurous. Aspect ratio: 3:2. -->
-        <button class="polaroid reveal" type="button" data-photo="pic10" data-mood="Adventurous" data-ratio="3:2"
+        <button class="polaroid reveal" type="button" data-photo="pic13" data-mood="Adventurous" data-ratio="3:2"
                 data-desc="Somewhere we went and probably got lost on the way to."
                 data-alt="Saswatha and Shyam on a day out">
           <span class="polaroid__photo" data-photo-slot></span>
-          <span class="polaroid__caption">pic10 — lost, but together</span>
+          <span class="polaroid__caption">pic13 — lost, but together</span>
         </button>
 
-        <!-- [IMAGE PLACEHOLDER: pic11] Description: A quiet, ordinary, domestic moment.
+        <!-- [IMAGE PLACEHOLDER: pic14] Description: A quiet, ordinary, domestic moment.
              Mood: Cozy. Aspect ratio: 4:5. -->
-        <button class="polaroid reveal" type="button" data-photo="pic11" data-mood="Cozy" data-ratio="4:5"
+        <button class="polaroid reveal" type="button" data-photo="pic14" data-mood="Cozy" data-ratio="4:5"
                 data-desc="Nothing happening. Just us, on a normal day, which is the whole point."
                 data-alt="Saswatha and Shyam in an ordinary, quiet moment">
           <span class="polaroid__photo" data-photo-slot></span>
-          <span class="polaroid__caption">pic11 — nothing, with you</span>
+          <span class="polaroid__caption">pic14 — nothing, with you</span>
         </button>
 
-        <!-- [IMAGE PLACEHOLDER: pic12] Description: A close-up — hands, or a hug.
+        <!-- [IMAGE PLACEHOLDER: pic15] Description: A close-up — hands, or a hug.
              Mood: Emotional. Aspect ratio: 3:4. -->
-        <button class="polaroid reveal" type="button" data-photo="pic12" data-mood="Emotional" data-ratio="3:4"
+        <button class="polaroid reveal" type="button" data-photo="pic15" data-mood="Emotional" data-ratio="3:4"
                 data-desc="Close enough that neither of us is hiding anything."
                 data-alt="A close photo of Saswatha and Shyam">
           <span class="polaroid__photo" data-photo-slot></span>
-          <span class="polaroid__caption">pic12 — the one I keep</span>
+          <span class="polaroid__caption">pic15 — the one I keep</span>
         </button>
       </div>
     </div>
