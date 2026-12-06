@@ -37,14 +37,16 @@ window.OPENING_CONTENT = {
     cta: "ENTER OUR WORLD →"
   },
 
-  /* 4. Music — a play button, never autoplay.
-        Drop a song at assets/music/our-song.mp3 (or change the path)
-        and it plays on the button. Until then a soft generated
-        ambience plays instead, so the control always works. */
+  /* 4. Our song — "Photograph" by Ed Sheeran.
+        It starts only when the button is pressed, then keeps
+        playing while you scroll. Put your legally obtained file
+        at /audio/photograph.mp3 that's it — or change src here. */
   music: {
-    src: "assets/music/our-song.mp3",
+    src: "/audio/photograph.mp3",
     labelOff: "Play music",
-    labelOn: "Music on",
-    volume: 0.35
+    labelOn: "Pause music",
+    labelLoading: "Loading…",
+    labelError: "No song yet",
+    volume: 0.5
   }
 };

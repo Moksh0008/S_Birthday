@@ -201,114 +201,141 @@
   })();
 
   /* ---------------------------------------------------------
-     Music — optional, started by a click, muteable forever
+     Music — "Photograph" by Ed Sheeran.
+     One audio element for the whole page: it starts only on a
+     press, pauses in place and resumes from the same second.
+     Put the file at /audio/photograph.mp3 (or change
+     music.src in content.js) — no autoplay, no substitute.
      --------------------------------------------------------- */
   var musicBtn = $('#musicToggle');
   var musicLabel = $('#musicLabel');
+  var musicNote = $('#musicNote');
   var musicAudio = null;
-  var synth = null;
+  var musicState = 'idle';
   var musicPlaying = false;
+  var musicRequest = 0;
   var chimeCtx = null;
 
-  function setMusic(on) {
-    musicPlaying = on;
-    if (musicBtn) musicBtn.setAttribute('aria-pressed', String(on));
-    if (musicLabel) musicLabel.textContent = on ? read('music.labelOn', 'Music on') : read('music.labelOff', 'Play music');
+  var musicCopy = {
+    idle: read('music.labelOff', 'Play music'),
+    loading: read('music.labelLoading', 'Loading\u2026'),
+    playing: read('music.labelOn', 'Pause music'),
+    paused: read('music.labelOff', 'Play music'),
+    error: read('music.labelError', 'No song yet')
+  };
+
+  var MUSIC_ERROR = 'No song file yet \u2014 add photograph.mp3 to /audio.';
+
+  function paintMusic(state) {
+    musicState = state;
+    musicPlaying = state === 'playing';
+    if (!musicBtn) return;
+    musicBtn.classList.toggle('is-loading', state === 'loading');
+    musicBtn.setAttribute('aria-pressed', String(musicPlaying));
+    musicBtn.setAttribute('aria-label', musicPlaying ? 'Pause the music' : 'Play Photograph by Ed Sheeran');
+    if (musicLabel) musicLabel.textContent = musicCopy[state] || musicCopy.idle;
   }
 
-  function makeSynth() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    var ctx = new AC();
-    var master = ctx.createGain();
-    master.gain.value = 0.0001;
-    master.connect(ctx.destination);
-    var chords = [
-      [261.63, 329.63, 392.0],
-      [220.0, 261.63, 329.63],
-      [174.61, 220.0, 261.63],
-      [196.0, 246.94, 293.66]
-    ];
-    var step = 0;
-    var timer = null;
+  var musicNoteTimer = null;
 
-    function chord() {
-      var now = ctx.currentTime;
-      var notes = chords[step % chords.length];
-      step++;
-      notes.forEach(function (freq, i) {
-        var osc = ctx.createOscillator();
-        var filter = ctx.createBiquadFilter();
-        var gain = ctx.createGain();
-        osc.type = i === 0 ? 'sine' : 'triangle';
-        osc.frequency.value = freq;
-        filter.type = 'lowpass';
-        filter.frequency.value = 1000;
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.08, now + 1.8);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 5.4);
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(master);
-        osc.start(now);
-        osc.stop(now + 5.6);
-      });
+  function showMusicNote(message) {
+    if (musicNote) {
+      musicNote.textContent = message;
+      musicNote.hidden = false;
     }
-
-    return {
-      start: function () {
-        if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
-        master.gain.cancelScheduledValues(ctx.currentTime);
-        master.gain.setValueAtTime(0.0001, ctx.currentTime);
-        master.gain.exponentialRampToValueAtTime(0.55, ctx.currentTime + 2.4);
-        if (!timer) {
-          chord();
-          timer = window.setInterval(chord, 5200);
-        }
-      },
-      stop: function () {
-        master.gain.cancelScheduledValues(ctx.currentTime);
-        master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), ctx.currentTime);
-        master.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5);
-        if (timer) { window.clearInterval(timer); timer = null; }
+    paintMusic('error');
+    if (musicNoteTimer) window.clearTimeout(musicNoteTimer);
+    musicNoteTimer = window.setTimeout(function () {
+      if (musicState === 'error') {
+        hideMusicNote();
+        paintMusic('idle');
       }
-    };
+    }, 6000);
   }
 
-  function fallbackSynth() {
-    if (!synth) synth = makeSynth();
-    if (!synth) {
-      if (musicBtn) musicBtn.hidden = true;
-      return;
+  function hideMusicNote() {
+    if (musicNoteTimer) {
+      window.clearTimeout(musicNoteTimer);
+      musicNoteTimer = null;
     }
-    synth.start();
-    setMusic(true);
+    if (musicNote) musicNote.hidden = true;
   }
 
-  function startMusic() {
+  function ensureAudio() {
+    if (musicAudio) return musicAudio;
+
     var src = read('music.src', '');
-    if (src && !musicAudio) {
-      musicAudio = new Audio();
-      musicAudio.src = src;
-      musicAudio.loop = true;
-      musicAudio.preload = 'none';
-      musicAudio.volume = Number(content.music && content.music.volume) || 0.35;
-    }
-    if (musicAudio) {
-      var attempt = musicAudio.play();
-      if (attempt && typeof attempt.then === 'function') {
-        attempt.then(function () {
-          setMusic(true);
-          if (synth) synth.stop();
-        }).catch(function () {
-          fallbackSynth();
-        });
+    if (!src) return null;
+
+    musicAudio = new Audio();
+    musicAudio.preload = 'metadata';
+    musicAudio.loop = true;
+    musicAudio.volume = Math.min(Math.max(Number(content.music && content.music.volume) || 0.5, 0), 1);
+    musicAudio.src = src;
+
+    musicAudio.addEventListener('playing', function () {
+      if (musicAudio && !musicAudio.paused) {
+        hideMusicNote();
+        paintMusic('playing');
+      }
+    });
+    musicAudio.addEventListener('waiting', function () {
+      if (musicState === 'playing') paintMusic('loading');
+    });
+    musicAudio.addEventListener('pause', function () {
+      if (musicState !== 'error') paintMusic('paused');
+    });
+    musicAudio.addEventListener('error', function () {
+      showMusicNote(MUSIC_ERROR);
+    });
+
+    return musicAudio;
+  }
+
+  if (musicBtn) {
+    musicBtn.addEventListener('click', function () {
+      /* a retry after a failed load starts clean */
+      if (musicState === 'error' && musicAudio) {
+        musicAudio.pause();
+        musicAudio.removeAttribute('src');
+        musicAudio = null;
+        hideMusicNote();
+      }
+
+      var audio = ensureAudio();
+      if (!audio) {
+        showMusicNote(MUSIC_ERROR);
         return;
       }
-      setMusic(true);
-      return;
-    }
-    fallbackSynth();
+
+      if (musicState === 'playing' || musicState === 'loading') {
+        musicRequest++;
+        audio.pause();
+        paintMusic('paused');
+        return;
+      }
+
+      var token = ++musicRequest;
+      paintMusic('loading');
+
+      var attempt = audio.play();
+      if (attempt && typeof attempt.then === 'function') {
+        attempt.then(function () {
+          if (token !== musicRequest) return;
+          hideMusicNote();
+          paintMusic('playing');
+        }).catch(function (err) {
+          if (token !== musicRequest) return;
+          if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
+            paintMusic('paused');
+            return;
+          }
+          showMusicNote(MUSIC_ERROR);
+        });
+      } else {
+        paintMusic('playing');
+      }
+    });
   }
 
   function chime() {
@@ -330,18 +357,6 @@
       gain.connect(chimeCtx.destination);
       osc.start(when);
       osc.stop(when + 1.4);
-    });
-  }
-
-  if (musicBtn) {
-    musicBtn.addEventListener('click', function () {
-      if (musicPlaying) {
-        if (musicAudio) musicAudio.pause();
-        if (synth) synth.stop();
-        setMusic(false);
-      } else {
-        startMusic();
-      }
     });
   }
 
@@ -530,25 +545,54 @@
       '</span>';
     target.appendChild(frame);
 
-    (function tryLoad(i) {
+    /* ask the folder which file actually exists (a HEAD check, which stays
+       silent) so an empty folder never spams the console with 404s, then
+       load only that one file, lazily, and fade it in when it is ready */
+    function loadAt(i) {
       if (i >= EXTENSIONS.length) {
         el.setAttribute('data-loaded', '0');
         return;
       }
-      var img = new Image();
-      img.className = 'photo__img';
-      img.alt = el.getAttribute('data-alt') || desc;
-      img.decoding = 'async';
-      img.loading = 'lazy';
-      img.addEventListener('load', function () {
+
+      var url = PHOTO_DIR + id + '.' + EXTENSIONS[i];
+
+      function show() {
+        var img = new Image();
+        img.className = 'photo__img';
+        img.alt = el.getAttribute('data-alt') || desc;
+        img.decoding = 'async';
+        img.loading = 'lazy';
+        /* a lazy image only starts loading once it is in the page, so it
+           goes in first and stays invisible until it has actually loaded */
+        img.style.opacity = '0';
         frame.appendChild(img);
-        frame.classList.add('is-filled');
-        el.setAttribute('data-loaded', '1');
-        el.setAttribute('data-src', img.getAttribute('src') || '');
-      });
-      img.addEventListener('error', function () { tryLoad(i + 1); });
-      img.src = PHOTO_DIR + id + '.' + EXTENSIONS[i];
-    })(0);
+        img.addEventListener('load', function () {
+          img.style.opacity = '';
+          frame.classList.add('is-filled');
+          el.setAttribute('data-loaded', '1');
+          el.setAttribute('data-src', url);
+        });
+        img.addEventListener('error', function () {
+          if (img.parentNode) img.parentNode.removeChild(img);
+          loadAt(i + 1);
+        });
+        img.src = url;
+      }
+
+      if (typeof fetch === 'function' && location.protocol !== 'file:') {
+        fetch(url, { method: 'HEAD' }).then(function (res) {
+          if (res && res.ok) show();
+          else loadAt(i + 1);
+        }).catch(function () {
+          loadAt(i + 1);
+        });
+        return;
+      }
+
+      show();
+    }
+
+    loadAt(0);
   }
 
   $$('[data-photo]').forEach(mountPhoto);
@@ -711,8 +755,10 @@
 
   if (blowBtn) {
     blowBtn.addEventListener('click', function () {
+      if (blowBtn.disabled) return;
       var all = candles();
       if (!all.length) return;
+      blowBtn.disabled = true;
       all.forEach(function (el, i) {
         window.setTimeout(function () { blowOut(el); }, reduced ? 40 * i : 220 * i);
       });
