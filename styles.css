@@ -1110,7 +1110,7 @@ body.is-entered .nav { transform: none; }
 
 .chapter__body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(1.2rem, 3vw, 2.4rem);
   align-items: start;
   padding-bottom: clamp(1.4rem, 3vw, 2rem);

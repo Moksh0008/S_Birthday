@@ -11,29 +11,29 @@ window.OPENING_CONTENT = {
   loading: {
     eyebrow: "Saswatha & Shyam",
     message: "Preparing something special for someone very special...",
-    hint: "five years of evidence, loading",
+    hint: "loading five years of us ✨",
     duration: 2600
   },
 
   /* 2. Welcome */
   welcome: {
-    eyebrow: "For Shyam, from Saswatha",
+    eyebrow: "Saswatha → Shyam 🎂",
     title: "HEY SHYAM! 👀",
-    sub: "So... you finally decided to open this?",
-    body: "Before you proceed, please understand that this website contains excessive amounts of love, unnecessary drama, questionable jokes and one girl who is completely obsessed with you.",
+    sub: "So... you finally decided to open this? 👀",
+    body: "Warning: excessive love, questionable jokes and one girl completely obsessed with you. 🫶🏻",
     cta: "Okay, I'm curious ❤️"
   },
 
   /* 3. The warning screen */
   warning: {
     title: "⚠️ IMPORTANT NOTICE",
-    intro: "Read these properly. It is legally binding, probably.",
+    intro: "Legally binding. Probably. 📜",
     items: [
-      "You are entering a highly emotional zone.",
-      "Sudden smiling at your screen may occur.",
-      "Blushing is completely normal.",
-      "Some embarrassing memories may be exposed.",
-      "You are legally required to appreciate Saswatha after viewing this website.",
+      "Highly emotional zone ahead. 🫠",
+      "Sudden smiling may occur. 😊",
+      "Blushing is normal. 🥰",
+      "Embarrassing memories ahead. 😂",
+      "You must appreciate Saswatha after this. 🫶🏻",
       "No refunds. No escape. You're stuck with her. 😂"
     ],
     cta: "I ACCEPT MY FATE 😂"
@@ -42,15 +42,13 @@ window.OPENING_CONTENT = {
   /* 4. The sealed envelope */
   envelope: {
     title: "One little world. Two people. Five beautiful years.",
-    credit: "Made with love, madness and a little too much effort by Saswatha.",
-    hint: "Tap the envelope. I sealed it myself, so be gentle.",
+    credit: "Made with love, madness and far too much effort. 🫶🏻",
+    hint: "Tap the seal. I sealed it myself. 💌",
     letter: [
       "Hi Nana... ❤️",
-      "I could have just wished you a happy birthday and a happy anniversary.",
-      "But honestly, five years with you deserve something a little more special, don't you think?",
-      "So I made this tiny little world.",
-      "Every click has something for you. Some things will make you laugh, some might make you emotional, and some will remind me how lucky I am to have you.",
-      "Now come on, birthday boy. There's a lot waiting for you."
+      "I could've just said happy birthday. But five years deserve more. 🥹",
+      "So I made you a tiny world. Every click is yours. 🎂",
+      "Come on, birthday boy. 🫶🏻"
     ],
     cta: "ENTER OUR LITTLE WORLD →"
   },
