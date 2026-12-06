@@ -20,9 +20,145 @@
      1. Entrance
      --------------------------------------------------------- */
   var entrance = $('#entrance');
-  var enterBtn = $('#enterBtn');
+  var stopSky = null;
+  var content = window.OPENING_CONTENT || {};
+  var stages = $$('.stage');
+  var currentStage = 'loading';
 
-  function enterWorld() {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  /* ---------------------------------------------------------
+     1. Opening sequence: loading → welcome → warning →
+        envelope → letter → the world itself
+     --------------------------------------------------------- */
+  function read(path, fallback) {
+    var value = path.split('.').reduce(function (acc, key) {
+      return acc == null ? undefined : acc[key];
+    }, content);
+    return typeof value === 'string' && value.trim() ? value : fallback;
+  }
+
+  function readList(path) {
+    var value = path.split('.').reduce(function (acc, key) {
+      return acc == null ? undefined : acc[key];
+    }, content);
+    return Array.isArray(value) ? value : [];
+  }
+
+  /* every screen reads its words from content.js */
+  $$('[data-copy]').forEach(function (el) {
+    el.textContent = read(el.getAttribute('data-copy'), el.textContent.trim());
+  });
+
+  var warningList = $('#warningList');
+  if (warningList) {
+    readList('warning.items').forEach(function (text) {
+      var item = document.createElement('li');
+      item.className = 'warning-item';
+      item.innerHTML = '<span class="warning-item__mark" aria-hidden="true">&#10023;</span><span></span>';
+      item.lastElementChild.textContent = text;
+      warningList.appendChild(item);
+    });
+  }
+
+  var letterLines = $('#letterLines');
+  if (letterLines) {
+    readList('envelope.letter').forEach(function (text) {
+      var line = document.createElement('p');
+      line.className = 'letter-sheet__line';
+      line.textContent = text;
+      letterLines.appendChild(line);
+    });
+  }
+
+  var loadMs = Number(content.loading && content.loading.duration) || 2400;
+  document.documentElement.style.setProperty('--load', loadMs + 'ms');
+
+  function stageOf(name) {
+    for (var i = 0; i < stages.length; i++) {
+      if (stages[i].getAttribute('data-stage') === name) return stages[i];
+    }
+    return null;
+  }
+
+  function showStage(name) {
+    var next = stageOf(name);
+    var prev = stageOf(currentStage);
+    if (!next || next === prev) return;
+    currentStage = name;
+
+    if (prev) {
+      prev.classList.remove('is-active');
+      prev.classList.add('is-leaving');
+      window.setTimeout(function () {
+        prev.classList.remove('is-leaving');
+        prev.hidden = true;
+      }, reduced ? 60 : 620);
+    }
+
+    next.hidden = false;
+    next.scrollTop = 0;
+    window.requestAnimationFrame(function () { next.classList.add('is-active'); });
+
+    var heading = next.querySelector('.stage__title, .stage__message');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      window.setTimeout(function () { heading.focus({ preventScroll: true }); }, reduced ? 0 : 280);
+    }
+
+    if (name === 'warning') animateWarnings();
+    if (name === 'letter') animateLetter();
+  }
+
+  function animateWarnings() {
+    var items = $$('.warning-item');
+    var cta = $('#warningCta');
+    if (cta) cta.classList.remove('is-in');
+    items.forEach(function (item, i) {
+      item.classList.remove('is-in');
+      window.setTimeout(function () { item.classList.add('is-in'); }, reduced ? 0 : 240 + i * 330);
+    });
+    if (cta) {
+      window.setTimeout(function () { cta.classList.add('is-in'); }, reduced ? 0 : 240 + items.length * 330 + 200);
+    }
+  }
+
+  function animateLetter() {
+    var lines = $$('.letter-sheet__line');
+    var cta = $('#enterWorld');
+    if (cta) cta.classList.remove('is-in');
+    lines.forEach(function (line, i) {
+      line.classList.remove('is-in');
+      window.setTimeout(function () { line.classList.add('is-in'); }, reduced ? 0 : 140 + i * 300);
+    });
+    if (cta) {
+      window.setTimeout(function () { cta.classList.add('is-in'); }, reduced ? 0 : 140 + lines.length * 300 + 160);
+    }
+  }
+
+  var welcomeCta = $('#welcomeCta');
+  if (welcomeCta) welcomeCta.addEventListener('click', function () { showStage('warning'); });
+
+  var warningCta = $('#warningCta');
+  if (warningCta) warningCta.addEventListener('click', function () { showStage('envelope'); });
+
+  var envelopeBtn = $('#envelopeBtn');
+  if (envelopeBtn) {
+    envelopeBtn.addEventListener('click', function () {
+      if (envelopeBtn.classList.contains('is-open')) return;
+      envelopeBtn.classList.add('is-open');
+      envelopeBtn.setAttribute('aria-expanded', 'true');
+      var rect = envelopeBtn.getBoundingClientRect();
+      burstAt(rect.left + rect.width / 2, rect.top + rect.height * 0.45, 60, 0.85);
+      chime();
+      window.setTimeout(function () { showStage('letter'); }, reduced ? 220 : 1050);
+    });
+  }
+
+  var enterWorldBtn = $('#enterWorld');
+  if (enterWorldBtn) enterWorldBtn.addEventListener('click', finishOpening);
+
+  function finishOpening() {
     if (!entrance || entrance.classList.contains('is-leaving')) return;
     body.classList.remove('is-locked');
     body.classList.add('is-entered');
@@ -30,17 +166,185 @@
     entrance.setAttribute('aria-hidden', 'true');
     window.setTimeout(function () {
       entrance.hidden = true;
-      var top = document.getElementById('top');
-      if (top) top.focus({ preventScroll: true });
-      burst(0.5, 0.62, 90);
-    }, reduced ? 150 : 900);
+      if (stopSky) stopSky();
+      var target = document.getElementById('birthday');
+      if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      burst(0.5, 0.6, 120);
+    }, reduced ? 120 : 900);
   }
 
-  if (enterBtn) enterBtn.addEventListener('click', enterWorld);
+  /* a short loader, then the welcome */
+  window.setTimeout(function () { showStage('welcome'); }, reduced ? 800 : loadMs);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && currentStage === 'loading') showStage('welcome');
+  });
+
+  /* floating hearts */
+  (function spawnHearts() {
+    var layer = $('#openingHearts');
+    if (!layer || reduced) return;
+    for (var i = 0; i < 9; i++) {
+      var heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = '♥';
+      heart.style.left = (6 + Math.random() * 88) + '%';
+      heart.style.setProperty('--size', (0.55 + Math.random() * 0.85).toFixed(2) + 'rem');
+      heart.style.setProperty('--dur', (11 + Math.random() * 8).toFixed(1) + 's');
+      heart.style.setProperty('--delay', (-Math.random() * 14).toFixed(1) + 's');
+      heart.style.setProperty('--drift', ((Math.random() - 0.5) * 70).toFixed(0) + 'px');
+      layer.appendChild(heart);
+    }
+  })();
+
+  /* ---------------------------------------------------------
+     Music — optional, started by a click, muteable forever
+     --------------------------------------------------------- */
+  var musicBtn = $('#musicToggle');
+  var musicLabel = $('#musicLabel');
+  var musicAudio = null;
+  var synth = null;
+  var musicPlaying = false;
+  var chimeCtx = null;
+
+  function setMusic(on) {
+    musicPlaying = on;
+    if (musicBtn) musicBtn.setAttribute('aria-pressed', String(on));
+    if (musicLabel) musicLabel.textContent = on ? read('music.labelOn', 'Music on') : read('music.labelOff', 'Play music');
+  }
+
+  function makeSynth() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    var ctx = new AC();
+    var master = ctx.createGain();
+    master.gain.value = 0.0001;
+    master.connect(ctx.destination);
+    var chords = [
+      [261.63, 329.63, 392.0],
+      [220.0, 261.63, 329.63],
+      [174.61, 220.0, 261.63],
+      [196.0, 246.94, 293.66]
+    ];
+    var step = 0;
+    var timer = null;
+
+    function chord() {
+      var now = ctx.currentTime;
+      var notes = chords[step % chords.length];
+      step++;
+      notes.forEach(function (freq, i) {
+        var osc = ctx.createOscillator();
+        var filter = ctx.createBiquadFilter();
+        var gain = ctx.createGain();
+        osc.type = i === 0 ? 'sine' : 'triangle';
+        osc.frequency.value = freq;
+        filter.type = 'lowpass';
+        filter.frequency.value = 1000;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 1.8);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 5.4);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(master);
+        osc.start(now);
+        osc.stop(now + 5.6);
+      });
+    }
+
+    return {
+      start: function () {
+        if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setValueAtTime(0.0001, ctx.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.55, ctx.currentTime + 2.4);
+        if (!timer) {
+          chord();
+          timer = window.setInterval(chord, 5200);
+        }
+      },
+      stop: function () {
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), ctx.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5);
+        if (timer) { window.clearInterval(timer); timer = null; }
+      }
+    };
+  }
+
+  function fallbackSynth() {
+    if (!synth) synth = makeSynth();
+    if (!synth) {
+      if (musicBtn) musicBtn.hidden = true;
+      return;
+    }
+    synth.start();
+    setMusic(true);
+  }
+
+  function startMusic() {
+    var src = read('music.src', '');
+    if (src && !musicAudio) {
+      musicAudio = new Audio();
+      musicAudio.src = src;
+      musicAudio.loop = true;
+      musicAudio.preload = 'none';
+      musicAudio.volume = Number(content.music && content.music.volume) || 0.35;
+    }
+    if (musicAudio) {
+      var attempt = musicAudio.play();
+      if (attempt && typeof attempt.then === 'function') {
+        attempt.then(function () {
+          setMusic(true);
+          if (synth) synth.stop();
+        }).catch(function () {
+          fallbackSynth();
+        });
+        return;
+      }
+      setMusic(true);
+      return;
+    }
+    fallbackSynth();
+  }
+
+  function chime() {
+    if (!musicPlaying) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!chimeCtx) chimeCtx = new AC();
+    var t = chimeCtx.currentTime;
+    [880, 1174.66].forEach(function (freq, i) {
+      var when = t + i * 0.09;
+      var osc = chimeCtx.createOscillator();
+      var gain = chimeCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(0.06, when + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + 1.3);
+      osc.connect(gain);
+      gain.connect(chimeCtx.destination);
+      osc.start(when);
+      osc.stop(when + 1.4);
+    });
+  }
+
+  if (musicBtn) {
+    musicBtn.addEventListener('click', function () {
+      if (musicPlaying) {
+        if (musicAudio) musicAudio.pause();
+        if (synth) synth.stop();
+        setMusic(false);
+      } else {
+        startMusic();
+      }
+    });
+  }
 
   /* starfield behind the entrance */
   (function initSky() {
-    var canvas = $('#entranceSky');
+    var canvas = $('#openingSky');
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -84,6 +388,10 @@
       else raf = null;
     }
 
+    stopSky = function () {
+      if (raf) { window.cancelAnimationFrame(raf); raf = null; }
+    };
+
     size();
     if (reduced) draw();
     else raf = window.requestAnimationFrame(draw);
@@ -94,9 +402,7 @@
       else if (!raf) raf = window.requestAnimationFrame(draw);
     });
 
-    window.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') enterWorld();
-    });
+
   })();
 
   /* ---------------------------------------------------------
