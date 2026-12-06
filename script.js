@@ -756,6 +756,89 @@
   });
 
   /* ---------------------------------------------------------
+     7b. Five years of us — tap a year, open a memory
+     --------------------------------------------------------- */
+  var memories = $$('.memory');
+
+  function closeMemory(card) {
+    card.classList.remove('is-open');
+    var btn = card.querySelector('.memory__toggle');
+    var panel = card.querySelector('.memory__panel');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (panel) {
+      window.setTimeout(function () {
+        if (!card.classList.contains('is-open')) panel.hidden = true;
+      }, reduced ? 20 : 420);
+    }
+  }
+
+  memories.forEach(function (card) {
+    var btn = card.querySelector('.memory__toggle');
+    var panel = card.querySelector('.memory__panel');
+    if (!btn || !panel) return;
+
+    btn.addEventListener('click', function () {
+      var open = !card.classList.contains('is-open');
+
+      memories.forEach(function (other) {
+        if (other !== card && other.classList.contains('is-open')) closeMemory(other);
+      });
+
+      if (!open) {
+        closeMemory(card);
+        return;
+      }
+
+      panel.hidden = false;
+      void panel.offsetHeight;
+      card.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+
+      if (!reduced) {
+        var rect = card.getBoundingClientRect();
+        burstAt(rect.left + rect.width / 2, rect.top + 42, 20, 0.5);
+      }
+
+      window.setTimeout(function () {
+        card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      }, reduced ? 0 : 140);
+    });
+  });
+
+  /* the days counter — edit data-days on #fiveDays to change it */
+  var daysEl = $('#fiveDays');
+  if (daysEl) {
+    var daysTarget = parseInt(daysEl.getAttribute('data-days'), 10) || 1825;
+    var paintDays = function (n) { daysEl.textContent = n.toLocaleString('en-US'); };
+
+    if (reduced || !('IntersectionObserver' in window)) {
+      paintDays(daysTarget);
+    } else {
+      paintDays(0);
+      var daysSeen = false;
+      var daysObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting || daysSeen) return;
+          daysSeen = true;
+          var startedAt = null;
+          var tick = function (ts) {
+            if (startedAt === null) startedAt = ts;
+            var progress = Math.min((ts - startedAt) / 1200, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            paintDays(Math.round(daysTarget * eased));
+            if (progress < 1) window.requestAnimationFrame(tick);
+          };
+          window.requestAnimationFrame(tick);
+          /* if frames are paused (busy tab, hidden tab), land on the real number */
+          window.setTimeout(function () { paintDays(daysTarget); }, 1400);
+          daysObserver.disconnect();
+        });
+      }, { threshold: 0.4 });
+      daysObserver.observe(daysEl);
+    }
+  }
+
+  /* ---------------------------------------------------------
      8. Letter
      --------------------------------------------------------- */
   var openLetter = $('#openLetter');

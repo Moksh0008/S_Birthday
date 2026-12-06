@@ -132,11 +132,11 @@
       </div>
 
       <div class="hero__photo">
-        <!-- [IMAGE PLACEHOLDER: pic4] Description: Shyam on his birthday, or the two of you
-             mid-laugh. Mood: Warm and celebratory. Aspect ratio: 4:5.
-             File: assets/photos/pic4.jpg -->
-        <figure class="polaroid polaroid--hero" data-photo="pic4" data-mood="Warm" data-ratio="4:5"
-                data-desc="Shyam on his birthday — or the two of you mid-laugh, whichever you love more."
+        <!-- [IMAGE PLACEHOLDER: pic1] Description: Shyam's best birthday photograph.
+             Mood: Warm and celebratory. Aspect ratio: 4:5.
+             File: assets/photos/pic1.jpg -->
+        <figure class="polaroid polaroid--hero" data-photo="pic1" data-mood="Warm" data-ratio="4:5"
+                data-desc="Shyam on his birthday — cake, candles, that face."
                 data-alt="Shyam celebrating his birthday">
           <span class="polaroid__photo" data-photo-slot></span>
         </figure>
@@ -173,43 +173,112 @@
   <!-- ===================== 3. FIVE YEARS ===================== -->
   <section class="years is-dark" id="years">
     <div class="wrap">
-      <header class="section-head">
-        <h2 class="section-title">The story so far</h2>
+      <!-- intro -->
+      <header class="five__intro reveal">
+        <span class="five__halo" aria-hidden="true">5</span>
+        <span class="five__heart five__heart--1" aria-hidden="true">♥</span>
+        <span class="five__heart five__heart--2" aria-hidden="true">♥</span>
+        <span class="five__heart five__heart--3" aria-hidden="true">♥</span>
+        <h2 class="five__title">FIVE YEARS.<br /><em>ONE US.</em> ♾️</h2>
+        <p class="five__caption">And I'd still choose you, Nana. ❤️</p>
       </header>
 
-      <ol class="timeline">
-        <li class="chapter reveal">
-          <div class="chapter__body">
-            <div class="chapter__text">
-              <p class="chapter__year">Year one</p>
-              <h3 class="chapter__title">The beginning 🌱</h3>
-              <p>My favourite notification. 📱</p>
-              <!-- EDIT: swap in the real story of year one here. -->
-            </div>
-            <!-- [IMAGE PLACEHOLDER: pic5] Description: Your earliest photo together.
-                 Mood: Nostalgic. Aspect ratio: 4:5. -->
-            <figure class="photo" data-photo="pic5" data-mood="Nostalgic" data-ratio="4:5"
-                    data-desc="Our first photograph together — the one where we both look nervous."
-                    data-alt="Saswatha and Shyam in their first photo together"></figure>
+      <!-- five little memories: tap a year to open it -->
+      <ol class="five__list">
+        <li class="memory reveal">
+          <button class="memory__toggle" type="button" aria-expanded="false" aria-controls="mem1">
+            <span class="memory__mark" aria-hidden="true">🌱</span>
+            <span class="memory__year">Year 1</span>
+            <span class="memory__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="memory__panel" id="mem1" hidden>
+            <!-- [IMAGE PLACEHOLDER: pic4] Description: One of your oldest photographs.
+                 Mood: Nostalgic. Aspect ratio: 4:5. File: assets/photos/pic4.jpg -->
+            <figure class="photo" data-photo="pic4" data-mood="Nostalgic" data-ratio="4:5"
+                    data-desc="One of our oldest photographs — the beginning of all this."
+                    data-alt="An early photograph of Saswatha and Shyam"></figure>
+            <p class="memory__caption">Look how far we've come. 🥹</p>
           </div>
         </li>
 
-        <li class="chapter reveal">
-          <div class="chapter__body">
-            <div class="chapter__text">
-              <p class="chapter__year">Year five</p>
-              <h3 class="chapter__title">Still us ❤️</h3>
-              <p>Still choosing this. ❤️</p>
-              <!-- EDIT: add the recent day that made you think, yes, still him. -->
-            </div>
-            <!-- [IMAGE PLACEHOLDER: pic9] Description: A recent photo of the two of you,
-                 looking settled and happy. Mood: Romantic. Aspect ratio: 4:5. -->
-            <figure class="photo" data-photo="pic9" data-mood="Romantic" data-ratio="4:5"
-                    data-desc="A recent photo of us — settled, happy, still here."
-                    data-alt="A recent photo of Saswatha and Shyam together"></figure>
+        <li class="memory reveal">
+          <button class="memory__toggle" type="button" aria-expanded="false" aria-controls="mem2">
+            <span class="memory__mark" aria-hidden="true">✨</span>
+            <span class="memory__year">Year 2</span>
+            <span class="memory__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="memory__panel" id="mem2" hidden>
+            <!-- [IMAGE PLACEHOLDER: pic5] Description: A favourite photograph from your journey.
+                 Mood: Romantic. Aspect ratio: 4:5. File: assets/photos/pic5.jpg -->
+            <figure class="photo" data-photo="pic5" data-mood="Romantic" data-ratio="4:5"
+                    data-desc="A favourite photograph from our journey together."
+                    data-alt="Saswatha and Shyam together"></figure>
+            <p class="memory__caption">Still my favourite human. 🥰</p>
+          </div>
+        </li>
+
+        <li class="memory reveal">
+          <button class="memory__toggle" type="button" aria-expanded="false" aria-controls="mem3">
+            <span class="memory__mark" aria-hidden="true">😂</span>
+            <span class="memory__year">Year 3</span>
+            <span class="memory__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="memory__panel" id="mem3" hidden>
+            <!-- [IMAGE PLACEHOLDER: pic6] Description: A funny or silly moment together.
+                 Mood: Playful. Aspect ratio: 1:1. File: assets/photos/pic6.jpg -->
+            <figure class="photo" data-photo="pic6" data-mood="Playful" data-ratio="1:1"
+                    data-desc="The two of us being completely ridiculous, as usual."
+                    data-alt="Saswatha and Shyam being silly together"></figure>
+            <p class="memory__caption">Five years of tolerating each other. 😂</p>
+          </div>
+        </li>
+
+        <li class="memory reveal">
+          <button class="memory__toggle" type="button" aria-expanded="false" aria-controls="mem4">
+            <span class="memory__mark" aria-hidden="true">❤️</span>
+            <span class="memory__year">Year 4</span>
+            <span class="memory__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="memory__panel" id="mem4" hidden>
+            <!-- [IMAGE PLACEHOLDER: pic7] Description: Your favourite photograph of the two of you.
+                 Mood: Emotional. Aspect ratio: 4:5. File: assets/photos/pic7.jpg -->
+            <figure class="photo" data-photo="pic7" data-mood="Emotional" data-ratio="4:5"
+                    data-desc="My favourite photograph of us — the one that gets me every time."
+                    data-alt="A favourite photograph of Saswatha and Shyam"></figure>
+            <p class="memory__caption">My favourite kind of forever. ❤️</p>
+          </div>
+        </li>
+
+        <li class="memory reveal">
+          <button class="memory__toggle" type="button" aria-expanded="false" aria-controls="mem5">
+            <span class="memory__mark" aria-hidden="true">🫶🏻</span>
+            <span class="memory__year">Year 5</span>
+            <span class="memory__chevron" aria-hidden="true"></span>
+          </button>
+          <div class="memory__panel" id="mem5" hidden>
+            <!-- [IMAGE PLACEHOLDER: pic8] Description: A recent photograph of the two of you.
+                 Mood: Celebrating how far you've come. Aspect ratio: 4:5.
+                 File: assets/photos/pic8.jpg -->
+            <figure class="photo" data-photo="pic8" data-mood="Celebrating" data-ratio="4:5"
+                    data-desc="A recent photograph — five years in, still here."
+                    data-alt="A recent photograph of Saswatha and Shyam"></figure>
+            <p class="memory__caption">And I'd pick you again. 🫶🏻</p>
           </div>
         </li>
       </ol>
+
+      <!-- the anniversary moment -->
+      <div class="five__stat reveal">
+        <p class="five__days"><span id="fiveDays" data-days="1825">1,825</span>+ days.</p>
+        <p class="five__line">Countless memories.</p>
+        <p class="five__line">Still you. ❤️</p>
+      </div>
+
+      <!-- hand-off to the next surprise -->
+      <div class="five__next reveal">
+        <p class="five__next-line">AND I'M NOT DONE LOVING YOU YET. 🫶🏻</p>
+        <a class="btn btn--glow" href="#roasts">NEXT SURPRISE →</a>
+      </div>
     </div>
   </section>
 

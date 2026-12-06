@@ -9,31 +9,27 @@ so there are never broken images.
 
 | File       | Where it appears | Mood | Suggested ratio |
 | ---------- | ---------------- | ---- | --------------- |
-| `pic1.jpg` | "Three photos of the birthday boy" — 1st | Birthday celebration | 4:5 |
-| `pic2.jpg` | "Three photos of the birthday boy" — 2nd | Admiration and affection | 4:5 |
-| `pic3.jpg` | "Three photos of the birthday boy" — 3rd | Humour and playfulness | 4:5 |
-| `pic4.jpg` | Birthday hero polaroid | Warm, celebratory | 4:5 |
+| `pic1.jpg` | Birthday hero polaroid | Warm, celebratory | 4:5 |
 
-## The five years
+## Five years of us (tap a year to open it)
 
 | File       | Where it appears | Mood | Suggested ratio |
 | ---------- | ---------------- | ---- | --------------- |
-| `pic5.jpg` | Year one — the beginning | Nostalgic | 4:5 |
-| `pic6.jpg` | Year two — the comfortable part | Cozy | 3:2 |
-| `pic7.jpg` | Year three — the teasing era | Funny | 4:5 |
-| `pic8.jpg` | Year four — the heavy bits | Emotional | 3:4 |
-| `pic9.jpg` | Year five — still us | Romantic | 4:5 |
+| `pic4.jpg` | Year 1 — one of your oldest photos | Nostalgic | 4:5 |
+| `pic5.jpg` | Year 2 — a favourite from the journey | Romantic | 4:5 |
+| `pic6.jpg` | Year 3 — a funny / silly moment | Playful | 1:1 |
+| `pic7.jpg` | Year 4 — your favourite photo of the two of you | Emotional | 4:5 |
+| `pic8.jpg` | Year 5 — a recent photo | Celebrating | 4:5 |
 
 ## Gallery
 
 | File        | Where it appears | Mood | Suggested ratio |
 | ----------- | ---------------- | ---- | --------------- |
 | `pic10.jpg` | Gallery 1 — ridiculous and happy | Funny | 4:5 |
-| `pic11.jpg` | Gallery 2 — dressed up | Romantic | 3:4 |
-| `pic12.jpg` | Gallery 3 — favourite candid | Nostalgic | 1:1 |
-| `pic13.jpg` | Gallery 4 — day out | Adventurous | 3:2 |
-| `pic14.jpg` | Gallery 5 — ordinary day | Cozy | 4:5 |
-| `pic15.jpg` | Gallery 6 — the one to keep | Emotional | 3:4 |
+| `pic12.jpg` | Gallery 2 — favourite candid | Nostalgic | 1:1 |
+
+`pic2`, `pic3`, `pic9`, `pic11` and `pic13`–`pic15` are free for later; nothing
+on the page uses them at the moment.
 
 Tips
 
@@ -42,3 +38,4 @@ Tips
 - Captions and descriptions live in `index.html` — search for `data-desc="`.
 - The dashed "Your memory" boxes and `[IMAGE PLACEHOLDER]` comments in
   `index.html` are the editing markers: replace the text, then delete the box.
+- The day counter's number is `data-days="1825"` on `#fiveDays` in `index.html`.

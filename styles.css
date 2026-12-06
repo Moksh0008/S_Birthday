@@ -2728,3 +2728,169 @@ section[id] { scroll-margin-top: 0.5rem; }
   opacity: 0.6;
 }
 .roast.is-open::after { content: "–"; opacity: 1; }
+
+/* ---------- 21. FIVE YEARS ---------- */
+.years { overflow: hidden; }
+
+.five__intro {
+  position: relative;
+  padding: 1.4rem 0 1rem;
+  text-align: center;
+}
+.five__halo {
+  position: absolute;
+  top: -0.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: clamp(11rem, 50vw, 15rem);
+  line-height: 0.8;
+  color: rgba(232, 201, 140, 0.1);
+  pointer-events: none;
+  user-select: none;
+}
+.five__title {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9.4vw, 2.9rem);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+}
+.five__title em {
+  font-style: italic;
+  color: var(--gold-soft);
+}
+.five__caption {
+  position: relative;
+  margin-top: 0.75rem;
+  font-size: 0.94rem;
+  color: rgba(255, 248, 242, 0.72);
+}
+.five__heart {
+  position: absolute;
+  font-size: 0.72rem;
+  color: var(--rose);
+  opacity: 0.65;
+  animation: fiveFloat 7s ease-in-out infinite alternate;
+}
+.five__heart--1 { top: 2.2rem; left: 12%; }
+.five__heart--2 { top: 3.4rem; right: 14%; animation-delay: -2s; }
+.five__heart--3 { top: 5.6rem; left: 24%; font-size: 0.55rem; animation-delay: -4s; }
+
+@keyframes fiveFloat {
+  from { transform: translateY(0) rotate(-6deg); }
+  to { transform: translateY(-11px) rotate(9deg); }
+}
+
+/* the five memories */
+.five__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.memory {
+  border: 1px solid rgba(232, 201, 140, 0.22);
+  border-radius: 16px;
+  background: rgba(255, 248, 242, 0.04);
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+.memory.is-open {
+  border-color: rgba(232, 201, 140, 0.5);
+  background: rgba(255, 248, 242, 0.07);
+}
+.memory__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 58px;
+  padding: 0.9rem 1rem;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-align: left;
+  cursor: pointer;
+}
+.memory__mark { font-size: 1rem; }
+.memory__year { font-family: var(--font-display); font-size: 1.22rem; }
+.memory__chevron {
+  position: relative;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+}
+.memory__chevron::before,
+.memory__chevron::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: var(--gold-soft);
+  transition: transform 0.35s var(--ease);
+}
+.memory__chevron::after { transform: rotate(90deg); }
+.memory.is-open .memory__chevron::before,
+.memory.is-open .memory__chevron::after { transform: rotate(180deg); }
+
+.memory__panel {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 0.9rem;
+  transition: max-height 0.5s var(--ease), opacity 0.35s var(--ease), padding-bottom 0.5s var(--ease);
+}
+.memory.is-open .memory__panel {
+  max-height: 80vh;
+  opacity: 1;
+  padding-bottom: 1rem;
+}
+.memory__panel .photo { max-width: 100%; }
+.memory__panel .photo__frame { border-radius: 12px; }
+.memory__caption {
+  margin-top: 0.7rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--gold-soft);
+}
+
+/* 1,825+ days */
+.five__stat {
+  margin-top: 2.4rem;
+  text-align: center;
+}
+.five__days {
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 13vw, 3.7rem);
+  line-height: 1;
+  color: var(--gold-soft);
+}
+.five__line {
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--cream);
+}
+
+/* hand-off */
+.five__next {
+  margin-top: 2.2rem;
+  text-align: center;
+}
+.five__next-line {
+  margin-bottom: 1rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  line-height: 1.7;
+  color: rgba(255, 248, 242, 0.82);
+}
+.five__next .btn { width: 100%; }
